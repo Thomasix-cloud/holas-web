@@ -2,6 +2,8 @@
 import { Font } from 'astro:assets';
 import '../styles/global.css';
 import { isRelease, type Locale } from '../config/site';
+import { t } from '../i18n';
+import SkipLink from '../components/SkipLink.astro';
 
 interface Props {
   lang: Locale;
@@ -10,6 +12,7 @@ interface Props {
 }
 
 const { lang, title, description } = Astro.props;
+const hasHeader = Astro.slots.has('header');
 ---
 
 <!doctype html>
@@ -30,8 +33,11 @@ const { lang, title, description } = Astro.props;
     <slot name="head" />
   </head>
   <body data-theme="white">
+    {hasHeader && <SkipLink label={t(lang).skipLink} />}
+    <slot name="header" />
     <main id="obsah">
       <slot />
     </main>
+    <slot name="footer" />
   </body>
 </html>

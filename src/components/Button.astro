@@ -3,14 +3,15 @@ import type { HTMLAttributes } from 'astro/types';
 
 type Props = {
   variant?: 'primary' | 'secondary';
+  size?: 'md' | 'sm';
   class?: string;
 } & (
   | ({ href: string } & Omit<HTMLAttributes<'a'>, 'class' | 'href'>)
   | ({ href?: undefined } & Omit<HTMLAttributes<'button'>, 'class'>)
 );
 
-const { variant = 'primary', class: className, href, ...rest } = Astro.props;
-const classes = ['button', `button--${variant}`, className];
+const { variant = 'primary', size = 'md', class: className, href, ...rest } = Astro.props;
+const classes = ['button', `button--${variant}`, size === 'sm' && 'button--sm', className];
 ---
 
 {
@@ -46,6 +47,12 @@ const classes = ['button', `button--${variant}`, className];
     transition:
       background-color var(--duration) var(--ease),
       border-color var(--duration) var(--ease);
+  }
+
+  .button--sm {
+    white-space: nowrap;
+    min-height: 2.5rem;
+    padding: var(--space-2) var(--space-4);
   }
 
   .button--primary {

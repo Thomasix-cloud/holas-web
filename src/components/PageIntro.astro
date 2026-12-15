@@ -1,0 +1,62 @@
+---
+/** Záhlaví podstránky: popisek, nadpis, perex a volitelně kresba. */
+import Section, { type Theme } from './Section.astro';
+import Container from './Container.astro';
+import Eyebrow from './Eyebrow.astro';
+import Rule from './Rule.astro';
+
+interface Props {
+  eyebrow?: string;
+  /** Označení obrázku v popisku, např. „Obr. 2“. */
+  figureLabel?: string;
+  title: string;
+  lead?: string;
+  theme?: Theme;
+  class?: string;
+}
+
+const { eyebrow, figureLabel, title, lead, theme = 'ivory', class: className, ...rest } = Astro.props;
+const hasFigure = Astro.slots.has('figure');
+---
+
+<Section theme={theme} class:list={['page-intro', className]} labelledby="page-title" {...rest}>
+  <Container class:list={['page-intro__grid', hasFigure && 'page-intro__grid--figure']}>
+    <div class="page-intro__copy">
+      {eyebrow && <Eyebrow figure={figureLabel}>{eyebrow}</Eyebrow>}
+      <h1 id="page-title">{title}</h1>
+      <Rule variant="ornament" />
+      {lead && <p class="text-lead">{lead}</p>}
+    </div>
+    {hasFigure && <div class="page-intro__figure"><slot name="figure" /></div>}
+  </Container>
+</Section>
+
+<style>
+  .page-intro {
+    padding-block: clamp(3rem, 2rem + 4vw, 5.5rem);
+  }
+
+  .page-intro__grid {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+  }
+
+  @media (min-width: 56.25rem) {
+    .page-intro__grid--figure {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    }
+  }
+
+  .page-intro__copy {
+    display: grid;
+    gap: var(--space-5);
+    max-width: var(--measure);
+  }
+
+  .page-intro__figure {
+    max-width: 22rem;
+    justify-self: center;
+    width: 100%;
+  }
+</style>

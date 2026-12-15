@@ -1,13 +1,13 @@
 ---
 /* Dočasná podoba. Konečný text a anglická varianta přijdou s obsahem. */
-import BaseLayout from '../layouts/BaseLayout.astro';
+import PageLayout from '../layouts/PageLayout.astro';
 import Section from '../components/Section.astro';
 import Container from '../components/Container.astro';
 import ArrowLink from '../components/ArrowLink.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 ---
 
-<BaseLayout lang="cs" title="Stránka nenalezena · A. Holas & partner" description="Požadovaná stránka neexistuje.">
+<PageLayout lang="cs" title="Stránka nenalezena · A. Holas & partner" description="Požadovaná stránka neexistuje.">
   <Section>
     <Container class="not-found">
       <Eyebrow>Chyba 404</Eyebrow>
@@ -15,7 +15,7 @@ import Eyebrow from '../components/Eyebrow.astro';
       <ArrowLink href="/">Zpět na úvodní stránku</ArrowLink>
     </Container>
   </Section>
-</BaseLayout>
+</PageLayout>
 
 <style>
   .not-found {

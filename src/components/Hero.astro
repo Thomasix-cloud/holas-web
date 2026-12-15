@@ -1,0 +1,67 @@
+---
+/** Úvodní tmavá sekce homepage: sdělení, akce a kresba. */
+import Section from './Section.astro';
+import Container from './Container.astro';
+import Eyebrow from './Eyebrow.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead: string;
+  class?: string;
+}
+
+const { eyebrow, title, lead, class: className, ...rest } = Astro.props;
+---
+
+<Section theme="navy" class:list={['hero', className]} labelledby="hero-title" {...rest}>
+  <Container class="hero__grid">
+    <div class="hero__copy">
+      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+      <h1 class="text-display" id="hero-title">{title}</h1>
+      <p class="text-lead text-muted hero__lead">{lead}</p>
+      {Astro.slots.has('actions') && <div class="hero__actions"><slot name="actions" /></div>}
+    </div>
+    <div class="hero__figure"><slot name="figure" /></div>
+  </Container>
+</Section>
+
+<style>
+  .hero {
+    padding-block: clamp(3.5rem, 2rem + 6vw, 7rem);
+  }
+
+  .hero__grid {
+    display: grid;
+    gap: var(--space-8);
+    align-items: center;
+  }
+
+  @media (min-width: 64rem) {
+    .hero__grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: var(--space-7);
+    }
+  }
+
+  .hero__copy {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+
+  .hero__lead {
+    max-width: 34rem;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-3);
+  }
+
+  .hero__figure {
+    max-width: 40rem;
+  }
+</style>

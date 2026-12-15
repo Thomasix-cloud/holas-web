@@ -1,0 +1,79 @@
+---
+interface Props {
+  items: { year: string; text: string }[];
+  class?: string;
+}
+
+const { items, class: className, ...rest } = Astro.props;
+---
+
+<ol class:list={['timeline', className]} {...rest}>
+  {
+    items.map(({ year, text }) => (
+      <li class="timeline__item">
+        <span class="timeline__year tabular">{year}</span>
+        <p>{text}</p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .timeline {
+    display: grid;
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 56.25rem) {
+    .timeline {
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: var(--grid-gap);
+    }
+  }
+
+  .timeline__item {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    padding-left: var(--space-6);
+    border-left: var(--hairline) solid var(--line);
+  }
+
+  /* Bod na ose: malá kružnice jako vztahová značka. */
+  .timeline__item::before {
+    content: '';
+    position: absolute;
+    top: 0.85rem;
+    left: -0.3125rem;
+    width: 0.5625rem;
+    height: 0.5625rem;
+    background: var(--bg);
+    border: var(--hairline) solid var(--ornament);
+    border-radius: 50%;
+  }
+
+  @media (min-width: 56.25rem) {
+    .timeline__item {
+      padding: var(--space-6) 0 0;
+      border-left: 0;
+      border-top: var(--hairline) solid var(--line);
+    }
+
+    .timeline__item::before {
+      top: -0.3125rem;
+      left: 0;
+    }
+  }
+
+  .timeline__year {
+    font-family: var(--font-serif);
+    font-size: var(--text-h2);
+    line-height: 1.1;
+    color: var(--text);
+  }
+</style>

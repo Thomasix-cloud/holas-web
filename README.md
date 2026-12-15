@@ -2,7 +2,7 @@
 
 Web patentové a známkové kanceláře na [www.holas.cz](https://www.holas.cz). Statický web v [Astro](https://astro.build) nasazovaný na Cloudflare Workers.
 
-Stav: hotový je základ projektu, designový systém a grafika. Stránky s obsahem, formulář a nasazení teprve přijdou.
+Stav: hotový je základ projektu, designový systém, grafika a kostra stránky (hlavička, navigace, patička, obsahové komponenty). Stránky s obsahem, formulář a nasazení teprve přijdou.
 
 ## Požadavky
 
@@ -18,7 +18,7 @@ Stav: hotový je základ projektu, designový systém a grafika. Stránky s obsa
 | `npm run build` | Sestaví web do `dist/` |
 | `npm run preview` | Sestaví web a spustí ho místně stejně jako na Cloudflare (včetně Workeru) |
 | `npm run check` | Kontrola typů stránek, komponent i Workeru |
-| `npm test` | Sestaví web a spustí testy v prohlížeči |
+| `npm test` | Spustí testy funkcí (`src/**/*.test.ts`), sestaví web a spustí testy v prohlížeči |
 | `npm run brand` | Přegeneruje znaky, faviconu, ikony a grafiku pro sdílení |
 | `npm run deploy` | Sestaví web a nasadí ho na Cloudflare |
 
@@ -33,6 +33,7 @@ Sestavení má dva režimy. Výchozí je náhled.
 | Zapnutí | výchozí | `SITE_RELEASE=production npm run build` |
 | Indexace vyhledávači | zakázaná | povolená |
 | Vzorník `/vzornik/` a předlohy `/og-cs/`, `/og-en/` | ano | ne |
+| Nepotvrzené údaje o kanceláři | zobrazí se, build je vypíše | build selže |
 
 Proměnná `SITE_RELEASE=production` se nastaví až při spuštění webu na ostré doméně.
 
@@ -46,9 +47,11 @@ scripts/               generování značky, podmnožiny písem, snímky
 src/
   assets/fonts/        písma a jejich licence
   assets/logo/         samostatné znaky SVG pro použití mimo web
-  components/          komponenty; figures/ kresby, logo/ znak a logo
+  components/          komponenty; figures/ kresby, logo/ znak a logo, site/ hlavička a patička
   config/              značka a nastavení webu
-  layouts/             kostra stránky
+  data/firm.ts         údaje o kanceláři s příznakem potvrzení
+  i18n/                texty rozhraní (cs, en) a mapa adres stránek
+  layouts/             BaseLayout (hlava dokumentu), PageLayout (s hlavičkou a patičkou)
   pages/               stránky webu
   styleguide/          vzorník a předlohy grafiky pro sdílení
   styles/              tokeny a základní styly
@@ -68,6 +71,20 @@ Pravidla:
 - Žádné atributy `style` v komponentách. Web poběží s přísnou zásadou CSP, která je blokuje.
 - Každá komponenta předává zbylé atributy (`{...rest}`) svému kořenovému prvku. Bez toho na ni nedosáhnou ohraničené styly stránky, která ji používá.
 - Kresby vycházejí z jedné geometrie židle v [src/components/figures/chair.ts](./src/components/figures/chair.ts).
+
+## Jazyky a adresy
+
+Adresy všech stránek v obou jazycích jsou jen v [src/i18n/routes.ts](./src/i18n/routes.ts). Texty rozhraní (navigace, patička, popisky) jsou v `src/i18n/cs.ts` a `src/i18n/en.ts`; anglický slovník musí mít stejnou stavbu jako český, jinak neprojde kontrola typů.
+
+Stránka předá `PageLayout` svůj klíč (`page="patents"` apod.). Podle něj se v navigaci označí aktuální položka a přepínač jazyka vede na protějšek stránky.
+
+Navigace bez JavaScriptu: na užších displejích než 1280 px je menu v nativním prvku `popover`, na širších je přímo v hlavičce.
+
+## Údaje o kanceláři
+
+Adresa, telefony, IČO a další údaje jsou jen v [src/data/firm.ts](./src/data/firm.ts). Každý má zdroj a příznak `verified`. Komponenty je čtou funkcí `get()`.
+
+Dokud kancelář údaj nepotvrdí (`verified: true`), náhled ho zobrazí a sestavení ho vypíše jako varování. Ostrý build se u prvního zobrazeného nepotvrzeného údaje zastaví.
 
 ## Značka
 

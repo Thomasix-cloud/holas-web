@@ -1,0 +1,77 @@
+---
+/** Patentový zástupce bez fotografie: jméno, role a údaje. */
+interface Props {
+  name: string;
+  role: string;
+  details?: { term: string; value: string }[];
+  headingLevel?: 2 | 3;
+  class?: string;
+}
+
+const { name, role, details = [], headingLevel = 3, class: className, ...rest } = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+---
+
+<article class:list={['person', className]} {...rest}>
+  <Heading class="person__name">{name}</Heading>
+  <p class="person__role text-label">{role}</p>
+  {
+    details.length > 0 && (
+      <dl class="person__details">
+        {details.map(({ term, value }) => (
+          <div>
+            <dt>{term}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    )
+  }
+</article>
+
+<style>
+  .person {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    padding-top: var(--space-5);
+    border-top: 2px solid var(--ornament);
+  }
+
+  .person__name {
+    font-size: var(--text-h3);
+    font-weight: 400;
+  }
+
+  .person__role {
+    color: var(--accent);
+  }
+
+  .person__details {
+    display: grid;
+    margin: var(--space-3) 0 0;
+  }
+
+  .person__details div {
+    display: grid;
+    gap: var(--space-1);
+    padding-block: var(--space-3);
+    border-top: var(--hairline) solid var(--line);
+  }
+
+  @media (min-width: 37.5rem) {
+    .person__details div {
+      grid-template-columns: 11rem minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+  }
+
+  .person__details dt {
+    font-size: var(--text-small);
+    color: var(--text-muted);
+  }
+
+  .person__details dd {
+    margin: 0;
+  }
+</style>

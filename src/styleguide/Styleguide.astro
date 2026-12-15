@@ -1,5 +1,17 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import PageLayout from '../layouts/PageLayout.astro';
+import Hero from '../components/Hero.astro';
+import PageIntro from '../components/PageIntro.astro';
+import FactList from '../components/FactList.astro';
+import ServiceGrid from '../components/ServiceGrid.astro';
+import Timeline from '../components/Timeline.astro';
+import PersonCard from '../components/PersonCard.astro';
+import CredentialList from '../components/CredentialList.astro';
+import TaskList from '../components/TaskList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { registryUrl } from '../data/firm';
+import { formAnchor, pathFor } from '../i18n/routes';
 import Section, { type Theme } from '../components/Section.astro';
 import Container from '../components/Container.astro';
 import Grid from '../components/Grid.astro';
@@ -78,10 +90,48 @@ const figures = [
   { Fig: FigDesign, title: 'Průmyslové vzory', note: 'Obrys a tvar ve dvou pohledech.' },
 ];
 
+/* Ukázkový obsah vychází ze starého webu; konečné texty přijdou ve fázi obsahu. */
+const facts = [
+  { title: 'Od roku 1991', text: 'Kancelář působí v Brně od svého založení.' },
+  { title: 'Zápis v rejstříku Komory', text: 'Patentová zástupkyně zapsaná v rejstříku Komory patentových zástupců ČR.' },
+  { title: 'Česká i evropská ochrana', text: 'Oprávnění pro ochranu v ČR, evropské patenty a ochranné známky a vzory EU.' },
+];
+
+const serviceItems = [
+  { key: 'patents', text: 'Ochrana technických řešení a způsobů výroby, které jsou nové a průmyslově využitelné.', protection: 'až 20 let' },
+  { key: 'trademarks', text: 'Označení, které odliší vaše výrobky a služby od konkurence.', protection: '10 let, lze obnovovat' },
+  { key: 'utilityModels', text: 'Rychlejší a levnější ochrana technického řešení, bez průzkumu novosti.', protection: 'až 10 let' },
+  { key: 'designs', text: 'Ochrana vzhledu výrobku: tvaru, linií, barev a materiálu.', protection: 'až 25 let' },
+] as const;
+
+const timeline = [
+  { year: '1991', text: 'Založení kanceláře v Brně.' },
+  { year: '1993', text: 'Přesun na Křížovou ulici, zastupování zahraničních klientů.' },
+  { year: '1998', text: 'Reorganizace a nový název kanceláře.' },
+];
+
+const credentials = [
+  { title: 'Patenty, užitné a průmyslové vzory', text: 'Zastupování před Úřadem průmyslového vlastnictví.' },
+  { title: 'Ochranné známky' },
+  { title: 'Evropské patenty' },
+  { title: 'Ochranné známky a průmyslové vzory EU', href: registryUrl, linkLabel: 'Ověřit v rejstříku Komory' },
+];
+
+const tasks = [
+  'vypracování rešerší',
+  'zpracování textu přihlášky',
+  'podání a zastupování přihlášky na Úřadu průmyslového vlastnictví',
+  'obhajoba přihlášky',
+  'sledování lhůt',
+  'zajišťování plateb spojených s přihláškami',
+  'přihlašování v zahraničí, PCT přihlášky',
+  'posudky a licenční smlouvy',
+];
+
 const pangram = 'Příliš žluťoučký kůň úpěl ďábelské ódy';
 ---
 
-<BaseLayout lang="cs" title="Vzorník · holas.cz" description="Interní vzorník designového systému.">
+<PageLayout lang="cs" title="Vzorník · holas.cz" description="Interní vzorník designového systému.">
   <Section size="compact">
     <Container>
       <Eyebrow>Interní stránka</Eyebrow>
@@ -296,6 +346,95 @@ const pangram = 'Příliš žluťoučký kůň úpěl ďábelské ódy';
     </Container>
   </Section>
 
+  <Section theme="ivory" size="compact">
+    <Container>
+      <Eyebrow>Komponenty obsahu</Eyebrow>
+      <h2 class="sg-subtitle">Hero, záhlaví podstránky a sekce homepage</h2>
+    </Container>
+  </Section>
+
+  <Hero eyebrow="Založeno 1991 · Brno" title="Chráníme hodnotu vašich nápadů." lead="Patentová a známková kancelář – ochrana vynálezů, značek a průmyslového designu.">
+    <Fragment slot="actions">
+      <Button href={`${pathFor('contact', 'cs')}#${formAnchor}`}>Domluvit konzultaci</Button>
+      <Button href="#sluzby" variant="secondary">Naše služby</Button>
+    </Fragment>
+    <FigHero slot="figure" />
+  </Hero>
+
+  <Section>
+    <Container>
+      <h2 class="sg-heading">Fakta</h2>
+      <FactList items={facts} />
+    </Container>
+  </Section>
+
+  <Section theme="ivory" id="sluzby">
+    <Container>
+      <h2 class="sg-heading">Služby</h2>
+      <ServiceGrid lang="cs" items={[...serviceItems]} />
+    </Container>
+  </Section>
+
+  <Section>
+    <Container>
+      <Grid split="5-7" align="start">
+        <div class="theme-copy">
+          <h2>Kancelář</h2>
+          <p>Časová osa a pečeť vycházejí z údajů starého webu a čekají na potvrzení.</p>
+        </div>
+        <Timeline items={timeline} />
+      </Grid>
+    </Container>
+  </Section>
+
+  <CtaBand
+    title="Domluvte si konzultaci"
+    text="Probereme, jakou formu ochrany zvolit a co bude potřeba připravit."
+    button={{ label: 'Domluvit konzultaci', href: `${pathFor('contact', 'cs')}#${formAnchor}` }}
+  >
+    <p>Do první zprávy prosím nepište technické podrobnosti dosud nechráněného vynálezu.</p>
+  </CtaBand>
+
+  <PageIntro eyebrow="Služby" figureLabel="Obr. 2" title="Patenty" lead="Patent chrání vynález, který je nový, je výsledkem vynálezecké činnosti a je průmyslově využitelný.">
+    <FigPatent slot="figure" />
+  </PageIntro>
+
+  <Section>
+    <Container>
+      <h2 class="sg-heading">Co zajišťujeme</h2>
+      <TaskList items={tasks} />
+    </Container>
+  </Section>
+
+  <Section theme="ivory">
+    <Container>
+      <Grid cols={2} align="start">
+        <div>
+          <h2 class="sg-heading">Patentový zástupce</h2>
+          <PersonCard
+            name="Ing. Mgr. Hana Holasová"
+            role="Patentová zástupkyně"
+            details={[
+              { term: 'Registrační číslo', value: '337' },
+              { term: 'Specializace', value: 'užitné vzory, průmyslové vzory, rešerše' },
+            ]}
+          />
+        </div>
+        <div>
+          <h2 class="sg-heading">Oprávnění</h2>
+          <CredentialList items={credentials} external="otevře se v novém okně" />
+        </div>
+      </Grid>
+    </Container>
+  </Section>
+
+  <Section>
+    <Container>
+      <h2 class="sg-heading">Kontakt</h2>
+      <ContactBlock lang="cs" />
+    </Container>
+  </Section>
+
   <Section size="compact">
     <Container>
       <h2 class="sg-heading">Mřížka</h2>
@@ -327,7 +466,7 @@ const pangram = 'Příliš žluťoučký kůň úpěl ďábelské ódy';
       </ul>
     </Container>
   </Section>
-</BaseLayout>
+</PageLayout>
 
 <style>
   .sg-title {
@@ -341,6 +480,10 @@ const pangram = 'Příliš žluťoučký kůň úpěl ďábelské ódy';
 
   .sg-heading {
     margin-bottom: var(--space-6);
+  }
+
+  .sg-subtitle {
+    margin-top: var(--space-4);
   }
 
   .sg-subheading {

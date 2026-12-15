@@ -1,0 +1,125 @@
+---
+/** Karta služby. Celá plocha je odkazem; text odkazu je nadpis karty. */
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  title: string;
+  text: string;
+  /** Údaj o době ochrany, např. „až 20 let“. */
+  protection?: string;
+  protectionLabel?: string;
+  more: string;
+  headingLevel?: 2 | 3;
+  class?: string;
+}
+
+const {
+  href,
+  title,
+  text,
+  protection,
+  protectionLabel,
+  more,
+  headingLevel = 3,
+  class: className,
+  ...rest
+} = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+---
+
+<article class:list={['service-card', className]} {...rest}>
+  <div class="service-card__figure"><slot name="figure" /></div>
+  <Heading class="service-card__title"><a href={href}>{title}</a></Heading>
+  <p class="service-card__text">{text}</p>
+  {
+    protection && (
+      <p class="service-card__meta">
+        <span class="text-label text-muted">{protectionLabel}</span>
+        <span>{protection}</span>
+      </p>
+    )
+  }
+  <span class="service-card__more" aria-hidden="true">
+    {more}
+    <Icon name="arrow-right" size={20} />
+  </span>
+</article>
+
+<style>
+  .service-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    height: 100%;
+    padding: var(--space-5);
+    background: var(--surface);
+    border: var(--hairline) solid var(--line);
+    border-radius: var(--radius);
+    transition: border-color var(--duration) var(--ease);
+  }
+
+  .service-card:hover {
+    border-color: var(--line-strong);
+  }
+
+  .service-card:focus-within {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .service-card__figure {
+    margin-bottom: var(--space-3);
+    padding-bottom: var(--space-4);
+    border-bottom: var(--hairline) solid var(--line);
+  }
+
+  .service-card__title {
+    font-size: var(--text-h3);
+    font-weight: 400;
+  }
+
+  .service-card__title a {
+    text-decoration: none;
+  }
+
+  /* Rozšíří klikací plochu odkazu na celou kartu. */
+  .service-card__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .service-card__title a:focus-visible {
+    outline: none;
+  }
+
+  .service-card__text {
+    flex: 1;
+  }
+
+  .service-card__meta {
+    display: grid;
+    gap: var(--space-1);
+    padding-top: var(--space-3);
+    border-top: var(--hairline) solid var(--line);
+  }
+
+  .service-card__more {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  .service-card__more :global(.icon) {
+    color: var(--accent);
+    transition: transform var(--duration) var(--ease);
+  }
+
+  .service-card:hover .service-card__more :global(.icon) {
+    transform: translateX(3px);
+  }
+</style>

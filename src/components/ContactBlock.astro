@@ -1,0 +1,126 @@
+---
+import type { Locale } from '../config/site';
+import { get, mapLinks, telHref } from '../data/firm';
+import { t } from '../i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Locale;
+  /** Úsporná podoba do patičky: bez nadpisů řádků a bez poznámky k hodinám. */
+  compact?: boolean;
+  class?: string;
+}
+
+const { lang, compact = false, class: className, ...rest } = Astro.props;
+const text = t(lang).contact;
+const external = t(lang).external;
+const maps = mapLinks();
+const hours = get('hours');
+---
+
+<dl class:list={['contact-block', compact && 'contact-block--compact', className]} {...rest}>
+  <div>
+    <dt><Icon name="pin" size={20} /><span class:list={[compact && 'visually-hidden']}>{text.address}</span></dt>
+    <dd>
+      <address>
+        {get('name')}<br />
+        {get('street')}<br />
+        {get('postalCode')} {get('city')}
+        {!compact && <><br />{text.country}</>}
+      </address>
+      <a class="contact-block__map" href={maps.mapy} rel="noopener noreferrer" target="_blank">
+        {text.map}<span class="visually-hidden"> ({external})</span>
+      </a>
+    </dd>
+  </div>
+  <div>
+    <dt><Icon name="phone" size={20} /><span class:list={[compact && 'visually-hidden']}>{text.phone}</span></dt>
+    <dd class="tabular">
+      {get('phones').map((phone) => <a href={telHref(phone)}>{phone}</a>)}
+    </dd>
+  </div>
+  <div>
+    <dt><Icon name="mail" size={20} /><span class:list={[compact && 'visually-hidden']}>{text.email}</span></dt>
+    <dd><a href={`mailto:${get('email')}`}>{get('email')}</a></dd>
+  </div>
+  <div>
+    <dt><Icon name="clock" size={20} /><span class:list={[compact && 'visually-hidden']}>{text.hours}</span></dt>
+    <dd>
+      {text.hoursValue(hours.opens, hours.closes)}
+      {!compact && <span class="contact-block__note">{text.hoursNote}</span>}
+    </dd>
+  </div>
+</dl>
+
+<style>
+  .contact-block {
+    display: grid;
+    gap: var(--space-5);
+    margin: 0;
+  }
+
+  .contact-block > div {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--space-4);
+  }
+
+  dt {
+    display: contents;
+    font-size: var(--text-label);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  dt :global(.icon) {
+    grid-row: span 2;
+    margin-top: 0.15em;
+    color: var(--accent);
+  }
+
+  dt > span {
+    grid-column: 2;
+  }
+
+  dd {
+    grid-column: 2;
+    display: grid;
+    justify-items: start;
+    gap: var(--space-1);
+    margin: var(--space-1) 0 0;
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  dd a {
+    text-decoration-color: var(--ornament);
+  }
+
+  .contact-block__map {
+    margin-top: var(--space-2);
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  .contact-block__note {
+    font-size: var(--text-small);
+    color: var(--text-muted);
+  }
+
+  .contact-block--compact {
+    gap: var(--space-4);
+  }
+
+  .contact-block--compact dt :global(.icon) {
+    grid-row: span 1;
+  }
+
+  .contact-block--compact dd {
+    grid-row: 1;
+    margin-top: 0;
+  }
+</style>

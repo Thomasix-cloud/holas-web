@@ -1,0 +1,63 @@
+---
+/** Výzva ke konzultaci v tmavém pásu. Do slotu patří krátká poznámka (např. o důvěrnosti). */
+import Section from './Section.astro';
+import Container from './Container.astro';
+import Button from './Button.astro';
+import Rule from './Rule.astro';
+
+interface Props {
+  title: string;
+  text: string;
+  button: { label: string; href: string };
+  id?: string;
+  class?: string;
+}
+
+const { title, text, button, id = 'cta-title', class: className, ...rest } = Astro.props;
+---
+
+<Section theme="navy" class:list={['cta-band', className]} labelledby={id} {...rest}>
+  <Container class="cta-band__grid">
+    <div class="cta-band__copy">
+      <h2 id={id}>{title}</h2>
+      <Rule variant="ornament" />
+      <p class="text-lead text-muted">{text}</p>
+    </div>
+    <div class="cta-band__aside">
+      <Button href={button.href}>{button.label}</Button>
+      {Astro.slots.has('default') && <div class="cta-band__note text-small text-muted"><slot /></div>}
+    </div>
+  </Container>
+</Section>
+
+<style>
+  .cta-band__grid {
+    display: grid;
+    gap: var(--space-7);
+    align-items: end;
+  }
+
+  @media (min-width: 56.25rem) {
+    .cta-band__grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-9);
+    }
+  }
+
+  .cta-band__copy {
+    display: grid;
+    gap: var(--space-5);
+    max-width: var(--measure);
+  }
+
+  .cta-band__aside {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+
+  .cta-band__note {
+    padding-left: var(--space-4);
+    border-left: var(--hairline) solid var(--ornament);
+  }
+</style>

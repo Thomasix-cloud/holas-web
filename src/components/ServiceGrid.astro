@@ -1,0 +1,70 @@
+---
+/** Čtyři karty služeb s kresbami „jedna židle, čtyři pohledy“. */
+import type { Locale } from '../config/site';
+import { t } from '../i18n';
+import { pathFor, type ServiceKey } from '../i18n/routes';
+import ServiceCard from './ServiceCard.astro';
+import FigPatent from './figures/FigPatent.astro';
+import FigTrademark from './figures/FigTrademark.astro';
+import FigUtilityModel from './figures/FigUtilityModel.astro';
+import FigDesign from './figures/FigDesign.astro';
+
+interface Props {
+  lang: Locale;
+  items: { key: ServiceKey; text: string; protection?: string }[];
+  class?: string;
+}
+
+const { lang, items, class: className, ...rest } = Astro.props;
+const text = t(lang);
+const figures = {
+  patents: FigPatent,
+  trademarks: FigTrademark,
+  utilityModels: FigUtilityModel,
+  designs: FigDesign,
+} as const;
+---
+
+<ul class:list={['service-grid', className]} role="list" {...rest}>
+  {
+    items.map(({ key, text: body, protection }) => {
+      const Figure = figures[key];
+      return (
+        <li>
+          <ServiceCard
+            href={pathFor(key, lang)}
+            title={text.pages[key]}
+            text={body}
+            protection={protection}
+            protectionLabel={text.card.protection}
+            more={text.card.more}
+          >
+            <Figure slot="figure" />
+          </ServiceCard>
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .service-grid {
+    display: grid;
+    gap: var(--grid-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 37.5rem) {
+    .service-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 75rem) {
+    .service-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

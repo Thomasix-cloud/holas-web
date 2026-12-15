@@ -1,0 +1,132 @@
+---
+import type { Locale } from '../../config/site';
+import { get, registryUrl } from '../../data/firm';
+import { t } from '../../i18n';
+import { pathFor, services } from '../../i18n/routes';
+import Container from '../Container.astro';
+import Logo from '../logo/Logo.astro';
+import ContactBlock from '../ContactBlock.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang, ...rest } = Astro.props;
+const text = t(lang);
+const year = new Date().getFullYear();
+const officeLinks = (['about', 'contact', 'privacy'] as const).map((key) => ({
+  href: pathFor(key, lang),
+  label: text.pages[key],
+}));
+const serviceLinks = services.map((key) => ({ href: pathFor(key, lang), label: text.pages[key] }));
+---
+
+<footer class="site-footer" data-theme="steel" {...rest}>
+  <Container>
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <Logo href={pathFor('home', lang)} size="md" descriptor={text.descriptor} />
+      </div>
+
+      <nav class="site-footer__col" aria-labelledby="footer-services">
+        <h2 class="text-label" id="footer-services">{text.footer.services}</h2>
+        <ul>{serviceLinks.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}</ul>
+      </nav>
+
+      <nav class="site-footer__col" aria-labelledby="footer-office">
+        <h2 class="text-label" id="footer-office">{text.footer.office}</h2>
+        <ul>{officeLinks.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}</ul>
+      </nav>
+
+      <div class="site-footer__col">
+        <h2 class="text-label">{text.footer.contact}</h2>
+        <ContactBlock lang={lang} compact />
+      </div>
+    </div>
+
+    <div class="site-footer__legal text-small">
+      <p>{text.footer.holder(get('holder'), get('ico'))}</p>
+      <p>
+        <a href={registryUrl} rel="noopener noreferrer" target="_blank">
+          {text.footer.registry}<span class="visually-hidden"> ({text.external})</span>
+        </a>
+      </p>
+      <p class="tabular">© {get('founded')}–{year} {get('name')}. {text.footer.rights}</p>
+    </div>
+  </Container>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: var(--space-9) var(--space-6);
+  }
+
+  .site-footer__grid {
+    display: grid;
+    gap: var(--space-7) var(--grid-gap);
+  }
+
+  @media (min-width: 37.5rem) {
+    .site-footer__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .site-footer__brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .site-footer__grid {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 2fr) minmax(0, 2fr) minmax(0, 4fr);
+    }
+
+    .site-footer__brand {
+      grid-column: auto;
+    }
+  }
+
+  .site-footer__col h2 {
+    margin-bottom: var(--space-4);
+    color: var(--text-muted);
+  }
+
+  .site-footer__col ul {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer__col li a {
+    display: inline-block;
+    padding-block: var(--space-1);
+    text-decoration: none;
+  }
+
+  .site-footer__col li a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--ornament);
+  }
+
+  .site-footer__legal {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-8);
+    padding-top: var(--space-5);
+    color: var(--text-muted);
+    border-top: var(--hairline) solid var(--line);
+  }
+
+  @media (min-width: 64rem) {
+    .site-footer__legal {
+      grid-template-columns: auto 1fr auto;
+      gap: var(--space-6);
+    }
+  }
+
+  .site-footer__legal a {
+    text-decoration-color: var(--ornament);
+  }
+</style>

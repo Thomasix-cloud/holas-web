@@ -1,0 +1,71 @@
+---
+/** Doložitelná fakta s vztahovými značkami jako v patentovém výkresu. */
+interface Props {
+  items: { title: string; text: string }[];
+  class?: string;
+}
+
+const { items, class: className, ...rest } = Astro.props;
+---
+
+<ol class:list={['facts', className]} {...rest}>
+  {
+    items.map(({ title, text }, index) => (
+      <li class="fact">
+        <span class="fact__num" aria-hidden="true">{index + 1}</span>
+        <h3 class="fact__title">{title}</h3>
+        <p class="text-muted">{text}</p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .facts {
+    display: grid;
+    gap: var(--space-7) var(--grid-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 37.5rem) {
+    .facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .facts {
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    }
+  }
+
+  .fact {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    padding-top: var(--space-5);
+    border-top: var(--hairline) solid var(--line);
+  }
+
+  .fact__num {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    margin-bottom: var(--space-2);
+    font-size: var(--text-small);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+    border: var(--hairline) solid var(--ornament);
+    border-radius: 50%;
+  }
+
+  .fact__title {
+    font-family: var(--font-serif);
+    font-size: var(--text-h3);
+    font-weight: 400;
+  }
+</style>
