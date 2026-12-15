@@ -1,0 +1,46 @@
+---
+import { getEntry, render } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Section from '../components/Section.astro';
+import Container from '../components/Container.astro';
+import Prose from '../components/Prose.astro';
+import Notice from '../components/Notice.astro';
+import { isRelease, type Locale } from '../config/site';
+import { get } from '../data/firm';
+import { t } from '../i18n';
+import type { PageKey } from '../i18n/routes';
+
+interface Props {
+  lang: Locale;
+  page: PageKey;
+  /** Název souboru v src/content/pages/<jazyk>/. */
+  entryId: string;
+}
+
+const { lang, page, entryId } = Astro.props;
+const entry = await getEntry('pages', `${lang}/${entryId}`);
+if (!entry) throw new Error(`Chybí text src/content/pages/${lang}/${entryId}.md`);
+if (isRelease && entry.data.draft) {
+  throw new Error(`Text src/content/pages/${lang}/${entryId}.md je stále návrh (draft: true). Ostrý web ho nesmí zobrazit.`);
+}
+const { data } = entry;
+const { Content } = await render(entry);
+---
+
+<PageLayout lang={lang} page={page} title={`${data.title} · ${get('name')}`} description={data.description}>
+  <PageIntro title={data.title} lead={data.lead} />
+  <Section>
+    <Container>
+      {data.draft && <Notice class="draft"><p>{t(lang).draft}</p></Notice>}
+      <Prose><Content /></Prose>
+    </Container>
+  </Section>
+</PageLayout>
+
+<style>
+  .draft {
+    max-width: var(--measure);
+    margin-bottom: var(--space-7);
+  }
+</style>

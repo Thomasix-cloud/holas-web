@@ -32,8 +32,23 @@ test.describe('bez JavaScriptu', () => {
   });
 });
 
-test('stránka mimo mapu adres nemá aktivní položku a přepínač vede na anglický úvod', async ({ page }) => {
+test('aktuální stránka je v navigaci označená, stránka mimo mapu ne', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/uzitne-vzory/');
+  await expect(page.locator('.site-nav [aria-current="page"]')).toHaveText('Užitné vzory');
   await page.goto('/neexistuje/');
   await expect(page.locator('.site-nav [aria-current="page"]')).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'English' })).toHaveAttribute('href', '/en/');
+});
+
+test('bez zveřejněné angličtiny se přepínač jazyka nezobrazí', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: /English/ })).toHaveCount(0);
+});
+
+test('všechny odkazy v navigaci a patičce vedou na existující stránky', async ({ page, request }) => {
+  await page.goto('/');
+  const hrefs = await page.locator('header a[href^="/"], footer a[href^="/"]').evaluateAll((links) =>
+    [...new Set(links.map((link) => link.getAttribute('href')!.split('#')[0]!))],
+  );
+  for (const href of hrefs) expect((await request.get(href)).status(), href).toBe(200);
 });

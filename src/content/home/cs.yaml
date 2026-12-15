@@ -1,0 +1,54 @@
+title: Patentová a známková kancelář v Brně
+description: Patenty, ochranné známky, užitné a průmyslové vzory. Patentová a známková kancelář A. Holas & partner v Brně, od roku 1991.
+
+hero:
+  eyebrow: Brno · od roku 1991
+  title: Chráníme hodnotu vašich nápadů.
+  lead: Patentová a známková kancelář – ochrana vynálezů, značek a průmyslového designu.
+  secondary: Naše služby
+
+facts:
+  title: Kancelář v kostce
+  items:
+    - title: Od roku 1991
+      text: Patentovou a známkovou kancelář v Brně vedeme od roku 1991.
+    - title: Zapsaná patentová zástupkyně
+      text: Ing. Mgr. Hana Holasová je zapsána v rejstříku Komory patentových zástupců ČR.
+    - title: Česká i evropská ochrana
+      text: Oprávnění zahrnuje patenty, vzory a známky v Česku i evropské patenty a ochranné známky a vzory EU.
+    - title: Ve čtyřech jazycích
+      text: S klienty i úřady jednáme česky, anglicky, německy a španělsky.
+
+services:
+  title: Jak chránit váš nápad
+  lead: Každá forma ochrany se hodí na něco jiného. Poradíme, kterou zvolit.
+  items:
+    - key: patents
+      text: Ochrana vynálezů – výrobků, zařízení i způsobů výroby, které jsou nové a průmyslově využitelné.
+      protection: až 20 let
+    - key: trademarks
+      text: Ochrana značky, podle které vás zákazníci poznají a odliší od konkurence.
+      protection: 10 let, lze opakovaně obnovit
+    - key: utilityModels
+      text: Rychlejší a levnější ochrana technického řešení, bez průzkumu novosti.
+      protection: až 10 let
+    - key: designs
+      text: Ochrana vzhledu výrobku – tvaru, linií, barev a materiálu.
+      protection: až 25 let
+
+office:
+  title: Kancelář s tradicí
+  text: Kancelář založil v roce 1991 Ing. Antonín Holas. Od roku 1993 sídlí na Křížové ulici v Brně, nedaleko výstaviště, a zastupuje české i zahraniční klienty.
+  link: Více o kanceláři
+  timeline:
+    - year: '1991'
+      text: Založení kanceláře v Brně.
+    - year: '1993'
+      text: Sídlo na Křížové ulici, první zahraniční klienti.
+    - year: '1998'
+      text: Reorganizace a nový název kanceláře.
+
+cta:
+  title: Domluvte si konzultaci
+  text: Probereme, jakou formu ochrany zvolit a co bude potřeba připravit.
+  note: Do první zprávy prosím nepište technické podrobnosti dosud nechráněného vynálezu. Stačí obecný popis.

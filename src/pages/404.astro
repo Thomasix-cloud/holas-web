@@ -1,18 +1,22 @@
 ---
-/* Dočasná podoba. Konečný text a anglická varianta přijdou s obsahem. */
 import PageLayout from '../layouts/PageLayout.astro';
 import Section from '../components/Section.astro';
 import Container from '../components/Container.astro';
 import ArrowLink from '../components/ArrowLink.astro';
 import Eyebrow from '../components/Eyebrow.astro';
+import { get } from '../data/firm';
+import { t } from '../i18n';
+
+const text = t('cs').notFound;
 ---
 
-<PageLayout lang="cs" title="Stránka nenalezena · A. Holas & partner" description="Požadovaná stránka neexistuje.">
+<PageLayout lang="cs" title={`${text.title} · ${get('name')}`} description={text.text}>
   <Section>
     <Container class="not-found">
-      <Eyebrow>Chyba 404</Eyebrow>
-      <h1>Stránka nenalezena</h1>
-      <ArrowLink href="/">Zpět na úvodní stránku</ArrowLink>
+      <Eyebrow>{text.eyebrow}</Eyebrow>
+      <h1>{text.title}</h1>
+      <p class="text-lead text-muted">{text.text}</p>
+      <ArrowLink href="/">{text.back}</ArrowLink>
     </Container>
   </Section>
 </PageLayout>

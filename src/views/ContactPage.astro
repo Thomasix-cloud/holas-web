@@ -1,0 +1,84 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Section from '../components/Section.astro';
+import Container from '../components/Container.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import Button from '../components/Button.astro';
+import Notice from '../components/Notice.astro';
+import type { Locale } from '../config/site';
+import { get } from '../data/firm';
+import { t } from '../i18n';
+import { formAnchor } from '../i18n/routes';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const text = t(lang);
+const page = text.contactPage;
+---
+
+<PageLayout lang={lang} page="contact" title={`${page.title} · ${get('name')}`} description={page.description}>
+  <PageIntro eyebrow={get('name')} title={page.title} lead={page.lead} />
+
+  <Section>
+    <Container class="contact">
+      <div class="contact__info">
+        <ContactBlock lang={lang} />
+        <div class="contact__where">
+          <h2 class="text-label">{page.where}</h2>
+          <p>{page.whereText}</p>
+        </div>
+      </div>
+
+      <div class="contact__form" id={formAnchor}>
+        <h2>{page.formTitle}</h2>
+        <p>{page.formPending}</p>
+        <Button href={`mailto:${get('email')}`}>{page.writeEmail}</Button>
+        <Notice icon="shield"><p>{page.confidentiality}</p></Notice>
+      </div>
+    </Container>
+  </Section>
+</PageLayout>
+
+<style>
+  .contact {
+    display: grid;
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  @media (min-width: 56.25rem) {
+    .contact {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: var(--space-9);
+    }
+  }
+
+  .contact__info {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .contact__where {
+    display: grid;
+    gap: var(--space-2);
+    padding-top: var(--space-5);
+    border-top: var(--hairline) solid var(--line);
+  }
+
+  .contact__where h2 {
+    color: var(--text-muted);
+  }
+
+  .contact__form {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+    padding: var(--space-6);
+    background: var(--ivory);
+    border-top: 2px solid var(--ornament);
+  }
+</style>

@@ -1,7 +1,7 @@
 ---
-import type { Locale } from '../../config/site';
+import { isRelease, publishedLocales, type Locale } from '../../config/site';
 import { t } from '../../i18n';
-import { formAnchor, mainNav, pathFor, type PageKey } from '../../i18n/routes';
+import { formAnchor, mainNav, otherLocale, pathFor, type PageKey } from '../../i18n/routes';
 import Container from '../Container.astro';
 import Button from '../Button.astro';
 import Icon from '../Icon.astro';
@@ -16,9 +16,11 @@ interface Props {
 const { lang, page, ...rest } = Astro.props;
 const text = t(lang);
 const menuId = 'site-menu';
+const showLangSwitch = publishedLocales.includes(otherLocale(lang));
 ---
 
 <header class="site-header" data-theme="white" {...rest}>
+  {!isRelease && <p class="preview-bar">{text.preview}</p>}
   <Container class="site-header__inner">
     <Logo href={pathFor('home', lang)} size="sm" />
 
@@ -51,7 +53,7 @@ const menuId = 'site-menu';
       </nav>
 
       <div class="site-menu__aside">
-        <LangSwitch lang={lang} page={page} />
+        {showLangSwitch && <LangSwitch lang={lang} page={page} />}
         <Button href={`${pathFor('contact', lang)}#${formAnchor}`} size="sm">{text.cta}</Button>
       </div>
     </div>
@@ -59,6 +61,16 @@ const menuId = 'site-menu';
 </header>
 
 <style>
+  .preview-bar {
+    padding: var(--space-2) var(--gutter);
+    font-size: var(--text-label);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-align: center;
+    color: var(--navy);
+    background: color-mix(in srgb, var(--gold) 35%, var(--white));
+  }
+
   .site-header {
     position: sticky;
     top: 0;

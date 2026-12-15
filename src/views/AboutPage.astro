@@ -1,0 +1,95 @@
+---
+import { getEntry, render } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Section from '../components/Section.astro';
+import Container from '../components/Container.astro';
+import Prose from '../components/Prose.astro';
+import Timeline from '../components/Timeline.astro';
+import PersonCard from '../components/PersonCard.astro';
+import CredentialList from '../components/CredentialList.astro';
+import Seal from '../components/Seal.astro';
+import CtaBand from '../components/CtaBand.astro';
+import type { Locale } from '../config/site';
+import { get, registryUrl } from '../data/firm';
+import { t } from '../i18n';
+import { formAnchor, pathFor } from '../i18n/routes';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const text = t(lang);
+const entry = await getEntry('pages', `${lang}/about`);
+if (!entry) throw new Error(`Chybí text src/content/pages/${lang}/about.md`);
+const { data } = entry;
+const { Content } = await render(entry);
+const credentials = (data.credentials ?? []).map((item, index, all) =>
+  index === all.length - 1 ? { ...item, href: registryUrl, linkLabel: text.about.verify } : item,
+);
+---
+
+<PageLayout lang={lang} page="about" title={`${data.title} · ${get('name')}`} description={data.description}>
+  <PageIntro eyebrow={get('name')} title={data.title} lead={data.lead}>
+    <Seal slot="figure" year={String(get('founded'))} word={text.seal.word} legend={text.seal.legend} />
+  </PageIntro>
+
+  <Section labelledby="historie">
+    <Container class="about">
+      <div class="about__copy">
+        <h2 id="historie">{text.about.history}</h2>
+        <Prose><Content /></Prose>
+      </div>
+      {data.timeline && <Timeline class="about__timeline" items={data.timeline} />}
+    </Container>
+  </Section>
+
+  <Section theme="ivory" labelledby="tym">
+    <Container class="team">
+      <div>
+        <h2 id="tym" class="block-title">{text.about.team}</h2>
+        {data.person && <PersonCard {...data.person} />}
+      </div>
+      <div>
+        <h2 class="block-title">{text.about.credentials}</h2>
+        <CredentialList items={credentials} external={text.external} />
+      </div>
+    </Container>
+  </Section>
+
+  <CtaBand
+    title={text.ctaTitle}
+    text={text.contactPage.lead}
+    button={{ label: text.cta, href: `${pathFor('contact', lang)}#${formAnchor}` }}
+  />
+</PageLayout>
+
+<style>
+  .about {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .about__copy {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .team {
+    display: grid;
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  @media (min-width: 56.25rem) {
+    .team {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-9);
+    }
+  }
+
+  .block-title {
+    margin-bottom: var(--space-6);
+  }
+</style>

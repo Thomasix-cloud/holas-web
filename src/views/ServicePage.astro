@@ -1,0 +1,160 @@
+---
+import { getEntry, render } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Section from '../components/Section.astro';
+import Container from '../components/Container.astro';
+import Prose from '../components/Prose.astro';
+import TaskList from '../components/TaskList.astro';
+import ArrowLink from '../components/ArrowLink.astro';
+import CtaBand from '../components/CtaBand.astro';
+import FigPatent from '../components/figures/FigPatent.astro';
+import FigTrademark from '../components/figures/FigTrademark.astro';
+import FigUtilityModel from '../components/figures/FigUtilityModel.astro';
+import FigDesign from '../components/figures/FigDesign.astro';
+import type { Locale } from '../config/site';
+import { get } from '../data/firm';
+import { t } from '../i18n';
+import { formAnchor, pathFor, services, type ServiceKey } from '../i18n/routes';
+
+interface Props {
+  lang: Locale;
+  service: ServiceKey;
+}
+
+const { lang, service } = Astro.props;
+const text = t(lang);
+const entry = await getEntry('services', `${lang}/${service}`);
+if (!entry) throw new Error(`Chybí text služby src/content/services/${lang}/${service}.md`);
+const { data } = entry;
+const { Content } = await render(entry);
+
+const figures = { patents: FigPatent, trademarks: FigTrademark, utilityModels: FigUtilityModel, designs: FigDesign };
+const Figure = figures[service];
+const figureNumber = services.indexOf(service) + 2;
+const others = services.filter((key) => key !== service);
+const contactHref = `${pathFor('contact', lang)}#${formAnchor}`;
+---
+
+<PageLayout lang={lang} page={service} title={`${data.title} · ${get('name')}`} description={data.description}>
+  <PageIntro
+    eyebrow={text.service.eyebrow}
+    figureLabel={`${text.figure} ${figureNumber}`}
+    title={data.title}
+    lead={data.lead}
+  >
+    <Figure slot="figure" />
+  </PageIntro>
+
+  <Section>
+    <Container class="service">
+      <Prose class="service__body">
+        <Content />
+      </Prose>
+
+      <dl class="service__facts">
+        <div>
+          <dt class="text-label">{text.service.protection}</dt>
+          <dd>
+            <strong class="service__value">{data.protection.value}</strong>
+            <span class="text-small text-muted">{data.protection.note}</span>
+          </dd>
+        </div>
+        <div>
+          <dt class="text-label">{text.service.example}</dt>
+          <dd>{data.example}</dd>
+        </div>
+        <div>
+          <dt class="text-label">{text.service.law}</dt>
+          <dd class="text-small">{data.law}</dd>
+        </div>
+      </dl>
+    </Container>
+  </Section>
+
+  <Section theme="ivory" labelledby="ukony">
+    <Container>
+      <h2 id="ukony" class="tasks-title">{text.service.tasks}</h2>
+      <TaskList items={data.tasks} />
+    </Container>
+  </Section>
+
+  <CtaBand
+    title={text.ctaTitle}
+    text={text.contactPage.lead}
+    button={{ label: text.cta, href: contactHref }}
+  >
+    <p>{text.contactPage.confidentiality}</p>
+  </CtaBand>
+
+  <Section size="compact" labelledby="dalsi">
+    <Container>
+      <h2 id="dalsi" class="text-label others-title">{text.service.others}</h2>
+      <ul class="others" role="list">
+        {others.map((key) => <li><ArrowLink href={pathFor(key, lang)}>{text.pages[key]}</ArrowLink></li>)}
+      </ul>
+    </Container>
+  </Section>
+</PageLayout>
+
+<style>
+  .service {
+    display: grid;
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  @media (min-width: 56.25rem) {
+    .service {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      gap: var(--space-9);
+    }
+  }
+
+  .service__facts {
+    display: grid;
+    margin: 0;
+    border-top: 2px solid var(--ornament);
+  }
+
+  .service__facts > div {
+    display: grid;
+    gap: var(--space-2);
+    padding-block: var(--space-5);
+    border-bottom: var(--hairline) solid var(--line);
+  }
+
+  .service__facts dt {
+    color: var(--accent);
+  }
+
+  .service__facts dd {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+  }
+
+  .service__value {
+    font-family: var(--font-serif);
+    font-size: var(--text-h3);
+    font-weight: 400;
+  }
+
+  .tasks-title {
+    margin-bottom: var(--space-6);
+  }
+
+  .others-title {
+    margin-bottom: var(--space-4);
+    color: var(--text-muted);
+  }
+
+  .others {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-7);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

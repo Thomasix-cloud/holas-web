@@ -1,0 +1,116 @@
+---
+import { getEntry } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import Container from '../components/Container.astro';
+import Button from '../components/Button.astro';
+import ArrowLink from '../components/ArrowLink.astro';
+import FactList from '../components/FactList.astro';
+import ServiceGrid from '../components/ServiceGrid.astro';
+import Timeline from '../components/Timeline.astro';
+import Seal from '../components/Seal.astro';
+import Rule from '../components/Rule.astro';
+import CtaBand from '../components/CtaBand.astro';
+import FigHero from '../components/figures/FigHero.astro';
+import type { Locale } from '../config/site';
+import { get } from '../data/firm';
+import { t } from '../i18n';
+import { formAnchor, pathFor } from '../i18n/routes';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const text = t(lang);
+const entry = await getEntry('home', lang);
+if (!entry) throw new Error(`Chybí texty homepage pro jazyk ${lang} (src/content/home/${lang}.yaml).`);
+const home = entry.data;
+const contactHref = `${pathFor('contact', lang)}#${formAnchor}`;
+---
+
+<PageLayout lang={lang} page="home" title={`${get('name')} · ${home.title}`} description={home.description}>
+  <Hero eyebrow={home.hero.eyebrow} title={home.hero.title} lead={home.hero.lead}>
+    <Fragment slot="actions">
+      <Button href={contactHref}>{text.cta}</Button>
+      <Button href="#sluzby" variant="secondary">{home.hero.secondary}</Button>
+    </Fragment>
+    <FigHero slot="figure" caption={`${text.figure} 1`} />
+  </Hero>
+
+  <Section labelledby="fakta">
+    <Container>
+      <h2 id="fakta" class="section-title">{home.facts.title}</h2>
+      <FactList items={home.facts.items} />
+    </Container>
+  </Section>
+
+  <Section theme="ivory" id="sluzby" labelledby="sluzby-title">
+    <Container>
+      <div class="section-head">
+        <h2 id="sluzby-title">{home.services.title}</h2>
+        <p class="text-lead text-muted">{home.services.lead}</p>
+      </div>
+      <ServiceGrid lang={lang} items={home.services.items} />
+    </Container>
+  </Section>
+
+  <Section labelledby="kancelar">
+    <Container class="office">
+      <div class="office__copy">
+        <h2 id="kancelar">{home.office.title}</h2>
+        <Rule variant="ornament" />
+        <p>{home.office.text}</p>
+        <ArrowLink href={pathFor('about', lang)}>{home.office.link}</ArrowLink>
+      </div>
+      <Seal class="office__seal" year={String(get('founded'))} word={text.seal.word} legend={text.seal.legend} />
+      <Timeline class="office__timeline" items={home.office.timeline} />
+    </Container>
+  </Section>
+
+  <CtaBand title={home.cta.title} text={home.cta.text} button={{ label: text.cta, href: contactHref }}>
+    <p>{home.cta.note}</p>
+  </CtaBand>
+</PageLayout>
+
+<style>
+  .section-title {
+    margin-bottom: var(--space-7);
+  }
+
+  .section-head {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--measure);
+    margin-bottom: var(--space-7);
+  }
+
+  .office {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+  }
+
+  @media (min-width: 56.25rem) {
+    .office {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+
+    .office__timeline {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .office__copy {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+    max-width: var(--measure);
+  }
+
+  .office__seal {
+    width: min(100%, 12rem);
+    justify-self: center;
+  }
+</style>

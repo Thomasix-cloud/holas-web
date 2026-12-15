@@ -1,33 +1,5 @@
 ---
-/* Dočasná úvodní stránka. Nahradí ji homepage ve fázi obsahu. */
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Section from '../components/Section.astro';
-import Container from '../components/Container.astro';
-import ArrowLink from '../components/ArrowLink.astro';
-import Logo from '../components/logo/Logo.astro';
-import { isRelease } from '../config/site';
+import HomePage from '../views/HomePage.astro';
 ---
 
-<BaseLayout lang="cs" title="A. Holas & partner" description="Patentová a známková kancelář v Brně.">
-  <Section theme="navy" class="placeholder">
-    <Container class="placeholder__inner">
-      <Logo size="md" descriptor="Patentová a známková kancelář" />
-      <h1>Nový web připravujeme.</h1>
-      {!isRelease && <ArrowLink href="/vzornik/">Vzorník designového systému</ArrowLink>}
-    </Container>
-  </Section>
-</BaseLayout>
-
-<style>
-  .placeholder {
-    display: grid;
-    align-items: center;
-    min-height: 100dvh;
-  }
-
-  .placeholder__inner {
-    display: grid;
-    gap: var(--space-6);
-    justify-items: start;
-  }
-</style>
+<HomePage lang="cs" />
