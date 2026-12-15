@@ -1,0 +1,43 @@
+---
+interface Props {
+  /** Označení ve stylu patentového výkresu, např. „Obr. 1“. */
+  figure?: string;
+  as?: 'p' | 'span' | 'div';
+  class?: string;
+}
+
+const { figure, as: Tag = 'p', class: className, ...rest } = Astro.props;
+---
+
+<Tag class:list={['eyebrow', 'text-label', className]} {...rest}>
+  <span class="eyebrow__mark" aria-hidden="true"></span>
+  {figure && <span class="eyebrow__figure">{figure}</span>}
+  <span><slot /></span>
+</Tag>
+
+<style>
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--accent);
+  }
+
+  .eyebrow__mark {
+    flex: none;
+    width: var(--space-6);
+    border-top: var(--hairline) solid var(--ornament);
+  }
+
+  .eyebrow__figure {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .eyebrow__figure::after {
+    content: '·';
+    margin-left: var(--space-3);
+    color: var(--ornament);
+  }
+</style>

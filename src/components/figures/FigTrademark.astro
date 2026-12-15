@@ -1,0 +1,66 @@
+---
+/** Ochranná známka: označení na výrobku a jeho zvětšená konstrukce. Chrání se značka, ne výrobek. */
+import Figure from './Figure.astro';
+import { at, frontOutline, type Pt, type View } from './chair';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className, ...rest } = Astro.props;
+
+const FLOOR = 168;
+const view: View = { scale: 1.25, x: 20, y: FLOOR };
+const badge = at(view, [21, 88]);
+
+const mark: Pt = [162, 92];
+const r = 50;
+
+/* Tečny z malého označení na opěradle k jeho zvětšení. */
+const distance = Math.hypot(mark[0] - badge[0], mark[1] - badge[1]);
+const toCentre = Math.atan2(mark[1] - badge[1], mark[0] - badge[0]);
+const spread = Math.asin(r / distance);
+const reach = Math.sqrt(distance ** 2 - r ** 2);
+const tangents = [toCentre - spread, toCentre + spread]
+  .map((angle) => {
+    const x = badge[0] + reach * Math.cos(angle);
+    const y = badge[1] + reach * Math.sin(angle);
+    return `M${badge[0]} ${badge[1]}L${x.toFixed(2)} ${y.toFixed(2)}`;
+  })
+  .join('');
+
+const emblem = 27;
+const registered: Pt = [mark[0] + r * Math.SQRT1_2 + 9, mark[1] - r * Math.SQRT1_2 - 9];
+---
+
+<Figure width={240} height={200} class={className} {...rest}>
+  <path class="fig-aux" d={tangents}></path>
+  <path class="fig-axis" d={`M${mark[0] - r - 10} ${mark[1]}H${mark[0] + r + 10}M${mark[0]} ${mark[1] - r - 10}V${mark[1] + r + 10}`}></path>
+
+  <path class="fig-thin" d={`M10 ${FLOOR}H86`}></path>
+  <path class="fig-solid" d={frontOutline(view)}></path>
+  <circle class="fig-thin" cx={badge[0]} cy={badge[1]} r="2.6"></circle>
+
+  <circle cx={mark[0]} cy={mark[1]} r={r}></circle>
+  <circle class="fig-thin" cx={mark[0]} cy={mark[1]} r={r - 9}></circle>
+  <path
+    d={`M${mark[0]} ${mark[1] - emblem}L${mark[0] + emblem} ${mark[1]}L${mark[0]} ${mark[1] + emblem}L${mark[0] - emblem} ${mark[1]}Z`}
+  ></path>
+  <circle cx={mark[0]} cy={mark[1]} r="9"></circle>
+
+  <circle class="fig-thin" cx={registered[0]} cy={registered[1]} r="8"></circle>
+  <text class="fig-num fig-registered" x={registered[0]} y={registered[1] + 0.5}>R</text>
+</Figure>
+
+<style>
+  /* Židle zakrývá čáry za sebou; otvory mezi příčkami zůstávají průhledné. */
+  .fig-solid {
+    fill: var(--bg);
+    fill-rule: evenodd;
+  }
+
+  .fig-registered {
+    font-size: 10px;
+    font-weight: 600;
+  }
+</style>

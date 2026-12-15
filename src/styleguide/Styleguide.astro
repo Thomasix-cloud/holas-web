@@ -1,0 +1,580 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section, { type Theme } from '../components/Section.astro';
+import Container from '../components/Container.astro';
+import Grid from '../components/Grid.astro';
+import Prose from '../components/Prose.astro';
+import Button from '../components/Button.astro';
+import ArrowLink from '../components/ArrowLink.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Rule from '../components/Rule.astro';
+import Notice from '../components/Notice.astro';
+import Icon, { type IconName } from '../components/Icon.astro';
+import Seal from '../components/Seal.astro';
+import Logo from '../components/logo/Logo.astro';
+import LogoMark from '../components/logo/LogoMark.astro';
+import FigHero from '../components/figures/FigHero.astro';
+import FigPatent from '../components/figures/FigPatent.astro';
+import FigTrademark from '../components/figures/FigTrademark.astro';
+import FigUtilityModel from '../components/figures/FigUtilityModel.astro';
+import FigDesign from '../components/figures/FigDesign.astro';
+import type { LogoVariant } from '../config/brand';
+
+const palette = [
+  { name: 'navy', token: '--navy', hex: '#142536', role: 'Primární. Text na světlém, pozadí tmavých sekcí.' },
+  { name: 'steel', token: '--steel', hex: '#244458', role: 'Sekundární. Tlumený text, patička.' },
+  { name: 'gold', token: '--gold', hex: '#B49A70', role: 'Akcent na tmavém; ozdobné linky na světlém.' },
+  { name: 'gold-ink', token: '--gold-ink', hex: '#7A6642', role: 'Odvozený. Text a ikony na světlém.' },
+  { name: 'ivory', token: '--ivory', hex: '#F4F2ED', role: 'Plocha sekcí.' },
+  { name: 'white', token: '--white', hex: '#FFFFFF', role: 'Pozadí.' },
+];
+
+const contrast = [
+  ['Navy na bílé', '15,6'],
+  ['Navy na slonovinové', '13,9'],
+  ['Steel na bílé', '10,3'],
+  ['Steel na slonovinové', '9,2'],
+  ['Gold-ink na bílé', '5,5'],
+  ['Gold-ink na slonovinové', '4,9'],
+  ['Slonovinová na navy', '13,9'],
+  ['Tlumený text na navy', '9,4'],
+  ['Zlatá na navy', '5,8'],
+  ['Slonovinová na steel', '9,2'],
+  ['Tlumený text na steel', '6,5'],
+  ['Zlatá na steel (jen velký text a grafika)', '3,8'],
+];
+
+const themes: { theme: Theme; name: string }[] = [
+  { theme: 'white', name: 'Bílá' },
+  { theme: 'ivory', name: 'Slonovinová' },
+  { theme: 'navy', name: 'Navy' },
+  { theme: 'steel', name: 'Steel' },
+];
+
+const icons: IconName[] = [
+  'arrow-right',
+  'arrow-up-right',
+  'chevron-down',
+  'phone',
+  'mail',
+  'pin',
+  'clock',
+  'menu',
+  'close',
+  'check',
+  'info',
+  'shield',
+];
+
+const logoVariants: { variant: LogoVariant; name: string; note: string }[] = [
+  { variant: 'hh', name: 'Varianta HH', note: 'Dvě písmena se společným dříkem.' },
+  { variant: 'h', name: 'Varianta H', note: 'Jediné písmeno jako rodinná značka.' },
+];
+
+const figures = [
+  { Fig: FigPatent, title: 'Patenty', note: 'Detail spoje: technické řešení.' },
+  { Fig: FigTrademark, title: 'Ochranné známky', note: 'Označení na výrobku.' },
+  { Fig: FigUtilityModel, title: 'Užitné vzory', note: 'Konstrukce v rozloženém pohledu.' },
+  { Fig: FigDesign, title: 'Průmyslové vzory', note: 'Obrys a tvar ve dvou pohledech.' },
+];
+
+const pangram = 'Příliš žluťoučký kůň úpěl ďábelské ódy';
+---
+
+<BaseLayout lang="cs" title="Vzorník · holas.cz" description="Interní vzorník designového systému.">
+  <Section size="compact">
+    <Container>
+      <Eyebrow>Interní stránka</Eyebrow>
+      <h1 class="sg-title">Vzorník</h1>
+      <p class="text-lead text-muted sg-intro">
+        Přehled designového systému. Stránka existuje jen v náhledu, do ostrého webu se nesestavuje.
+      </p>
+    </Container>
+  </Section>
+
+  <Section theme="ivory" size="compact">
+    <Container>
+      <h2 class="sg-heading">Barvy</h2>
+      <Grid cols={3} as="ul">
+        {
+          palette.map(({ name, token, hex, role }) => (
+            <li class="swatch">
+              <span class="swatch__chip" data-color={name} />
+              <span class="swatch__name">{token}</span>
+              <span class="swatch__hex tabular">{hex}</span>
+              <span class="text-small text-muted">{role}</span>
+            </li>
+          ))
+        }
+      </Grid>
+
+      <h3 class="sg-subheading">Kontrast</h3>
+      <dl class="contrast tabular">
+        {
+          contrast.map(([pair, ratio]) => (
+            <div>
+              <dt>{pair}</dt>
+              <dd>{ratio} : 1</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </Container>
+  </Section>
+
+  <Section size="compact">
+    <Container>
+      <h2 class="sg-heading">Typografie</h2>
+      <div class="type-list">
+        <div class="type-row">
+          <span class="text-label text-muted">Display</span>
+          <p class="text-display">Chráníme hodnotu vašich nápadů.</p>
+        </div>
+        <div class="type-row">
+          <span class="text-label text-muted">H1</span>
+          <h1>Patentová a známková kancelář</h1>
+        </div>
+        <div class="type-row">
+          <span class="text-label text-muted">H2</span>
+          <h2>Ochrana vynálezů, značek a průmyslového designu</h2>
+        </div>
+        <div class="type-row">
+          <span class="text-label text-muted">H3</span>
+          <h3>Užitné vzory</h3>
+        </div>
+        <div class="type-row">
+          <span class="text-label text-muted">Perex</span>
+          <p class="text-lead">
+            Patenty se udělují na vynálezy, které jsou nové, jsou výsledkem vynálezecké činnosti a jsou průmyslově
+            využitelné.
+          </p>
+        </div>
+        <div class="type-row">
+          <span class="text-label text-muted">Text</span>
+          <p>
+            Užitným vzorem se chrání technická řešení, která jsou nová, přesahují rámec pouhé odborné dovednosti a jsou
+            průmyslově využitelná. <a href="#">Odkaz v textu</a> je tmavě modrý s podtržením.
+          </p>
+        </div>
+        <div class="type-row">
+          <span class="text-label text-muted">Malý text</span>
+          <p class="text-small text-muted">Křížová 4, 603 00 Brno · pondělí–pátek 8–16 hod.</p>
+        </div>
+        <div class="type-row">
+          <span class="text-label text-muted">Popisek</span>
+          <p class="text-label">Založeno 1991</p>
+        </div>
+        <div class="type-row">
+          <span class="text-label text-muted">Diakritika</span>
+          <div>
+            <p class="diacritics diacritics--serif">{pangram}</p>
+            <p class="diacritics diacritics--serif-bold">{pangram}</p>
+            <p class="diacritics">{pangram}</p>
+            <p class="diacritics diacritics--sans-bold">{pangram} · ĚŠČŘŽÝÁÍÉÚŮĎŤŇ „uvozovky“ – pomlčka § ® ™ €</p>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  {
+    themes.map(({ theme, name }, index) => (
+      <Section theme={theme}>
+        <Container>
+          <Grid split="7-5" align="start">
+            <div class="theme-copy">
+              <Eyebrow figure={`Obr. ${index + 1}`}>Sekce · {name}</Eyebrow>
+              <h2>Ochrana technického řešení</h2>
+              <Rule variant="ornament" />
+              <p class="text-lead">Od první rešerše po zastupování před Úřadem průmyslového vlastnictví.</p>
+              <p>
+                Běžný text s <a href="#">odkazem v textu</a>. <span class="text-muted">Tlumený text slouží pro doplňující údaje.</span>
+              </p>
+              <div class="theme-actions">
+                <Button href="#">Domluvit konzultaci</Button>
+                <Button href="#" variant="secondary">
+                  Naše služby
+                </Button>
+                <ArrowLink href="#">Více o patentech</ArrowLink>
+              </div>
+            </div>
+            <div class="theme-side">
+              <Notice icon="shield">
+                <p>
+                  <strong>Důvěrnost.</strong> Neposílejte prosím technické podrobnosti dosud nechráněného vynálezu.
+                </p>
+              </Notice>
+              <Prose>
+                <ul>
+                  <li>vypracování rešerší</li>
+                  <li>zpracování textu přihlášky</li>
+                  <li>sledování lhůt</li>
+                </ul>
+              </Prose>
+              <Rule />
+              <p class="text-small text-muted">Tenká linka odděluje položky a sekce.</p>
+            </div>
+          </Grid>
+        </Container>
+      </Section>
+    ))
+  }
+
+  {
+    logoVariants.map(({ variant, name, note }) => (
+      <Section theme="white" size="compact" class="sg-logo">
+        <Container>
+          <h2 class="sg-heading">Logo · {name}</h2>
+          <p class="text-muted sg-note">{note}</p>
+          <div class="logo-board">
+            <div class="logo-tile" data-theme="white">
+              <Logo variant={variant} size="lg" descriptor="Patentová a známková kancelář" />
+            </div>
+            <div class="logo-tile" data-theme="navy">
+              <Logo variant={variant} size="lg" descriptor="Patentová a známková kancelář" />
+            </div>
+            <div class="logo-tile" data-theme="ivory">
+              <Logo variant={variant} size="md" descriptor="Patentová a známková kancelář" />
+              <Logo variant={variant} size="sm" />
+            </div>
+            <div class="logo-tile logo-tile--marks" data-theme="steel">
+              <LogoMark variant={variant} class="mark mark--96" />
+              <LogoMark variant={variant} class="mark mark--48" />
+              <LogoMark variant={variant} class="mark mark--32" />
+              <LogoMark variant={variant} class="mark mark--24" />
+            </div>
+          </div>
+        </Container>
+      </Section>
+    ))
+  }
+
+  <Section theme="navy">
+    <Container>
+      <Grid split="5-7" align="center">
+        <div class="theme-copy">
+          <Eyebrow>Kresba do hero</Eyebrow>
+          <h2>Nárys a bokorys v pravoúhlém promítání</h2>
+          <p class="text-muted">Osa, promítací čáry, kóta výšky, úhel opěradla, detail A a vztahové značky.</p>
+        </div>
+        <FigHero />
+      </Grid>
+    </Container>
+  </Section>
+
+  <Section theme="ivory">
+    <Container>
+      <h2 class="sg-heading">Kresby služeb: jedna židle, čtyři pohledy</h2>
+      <Grid cols={4}>
+        {
+          figures.map(({ Fig, title, note }, index) => (
+            <div class="fig-card">
+              <Fig />
+              <Eyebrow figure={`Obr. ${index + 2}`}>{title}</Eyebrow>
+              <p class="text-small text-muted">{note}</p>
+            </div>
+          ))
+        }
+      </Grid>
+    </Container>
+  </Section>
+
+  <Section size="compact">
+    <Container>
+      <h2 class="sg-heading">Pečeť</h2>
+      <div class="seals">
+        <div class="seal-tile" data-theme="white">
+          <Seal year="1991" word="Založeno" legend="Patentová a známková kancelář · Brno ·" />
+        </div>
+        <div class="seal-tile" data-theme="ivory">
+          <Seal year="1991" word="Established" legend="Patent and Trademark Agency · Brno ·" />
+        </div>
+        <div class="seal-tile" data-theme="navy">
+          <Seal year="1991" word="Založeno" legend="Patentová a známková kancelář · Brno ·" />
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <Section size="compact">
+    <Container>
+      <h2 class="sg-heading">Mřížka</h2>
+      <Grid cols={4}>
+        {[1, 2, 3, 4].map((n) => <div class="cell tabular">{n} / 4</div>)}
+      </Grid>
+      <Grid cols={3} class="sg-gap">
+        {[1, 2, 3].map((n) => <div class="cell tabular">{n} / 3</div>)}
+      </Grid>
+      <Grid split="5-7" class="sg-gap">
+        <div class="cell">5</div>
+        <div class="cell">7</div>
+      </Grid>
+    </Container>
+  </Section>
+
+  <Section theme="ivory" size="compact">
+    <Container>
+      <h2 class="sg-heading">Ikony</h2>
+      <ul class="icons">
+        {
+          icons.map((name) => (
+            <li>
+              <Icon name={name} />
+              <span class="text-small text-muted">{name}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </Container>
+  </Section>
+</BaseLayout>
+
+<style>
+  .sg-title {
+    margin-top: var(--space-4);
+  }
+
+  .sg-intro {
+    max-width: var(--measure);
+    margin-top: var(--space-4);
+  }
+
+  .sg-heading {
+    margin-bottom: var(--space-6);
+  }
+
+  .sg-subheading {
+    margin-block: var(--space-7) var(--space-4);
+  }
+
+  .sg-gap {
+    margin-top: var(--grid-gap);
+  }
+
+  .swatch {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .swatch__chip {
+    height: var(--space-9);
+    margin-bottom: var(--space-2);
+    border: var(--hairline) solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .swatch__chip[data-color='navy'] {
+    background: var(--navy);
+  }
+
+  .swatch__chip[data-color='steel'] {
+    background: var(--steel);
+  }
+
+  .swatch__chip[data-color='gold'] {
+    background: var(--gold);
+  }
+
+  .swatch__chip[data-color='gold-ink'] {
+    background: var(--gold-ink);
+  }
+
+  .swatch__chip[data-color='ivory'] {
+    background: var(--ivory);
+  }
+
+  .swatch__chip[data-color='white'] {
+    background: var(--white);
+  }
+
+  .sg-note {
+    margin-top: calc(-1 * var(--space-4));
+    margin-bottom: var(--space-6);
+  }
+
+  .logo-board {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--grid-gap);
+  }
+
+  @media (min-width: 75rem) {
+    .logo-board {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Velké logo se na úzký displej nevejde; dlaždice se proto posouvá sama, stránka ne. */
+  .logo-tile {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-7);
+    min-height: 12rem;
+    padding: var(--space-5);
+    overflow-x: auto;
+    border: var(--hairline) solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  @media (min-width: 37.5rem) {
+    .logo-tile {
+      padding: var(--space-7);
+    }
+  }
+
+  .logo-tile--marks {
+    align-items: flex-end;
+    gap: var(--space-6);
+  }
+
+  .logo-tile :global(.mark--96) {
+    width: 6rem;
+    height: 6rem;
+  }
+
+  .logo-tile :global(.mark--48) {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .logo-tile :global(.mark--32) {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .logo-tile :global(.mark--24) {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .fig-card {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+  }
+
+  .fig-card :global(.fig) {
+    margin-bottom: var(--space-3);
+  }
+
+  .seals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--grid-gap);
+  }
+
+  .seal-tile {
+    padding: var(--space-6);
+    border: var(--hairline) solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .swatch__name {
+    font-weight: 600;
+  }
+
+  .contrast {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    column-gap: var(--grid-gap);
+    max-width: none;
+  }
+
+  .contrast div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block: var(--space-3);
+    border-top: var(--hairline) solid var(--line);
+    font-size: var(--text-small);
+  }
+
+  .contrast dd {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .type-list {
+    display: grid;
+  }
+
+  .type-row {
+    display: grid;
+    gap: var(--space-3);
+    padding-block: var(--space-5);
+    border-top: var(--hairline) solid var(--line);
+  }
+
+  .type-row > :last-child {
+    max-width: var(--measure);
+  }
+
+  .type-row:first-child > :last-child {
+    max-width: none;
+  }
+
+  @media (min-width: 56.25rem) {
+    .type-row {
+      grid-template-columns: 10rem minmax(0, 1fr);
+      align-items: baseline;
+    }
+  }
+
+  .diacritics--serif,
+  .diacritics--serif-bold {
+    font-family: var(--font-serif);
+    font-size: var(--text-h3);
+  }
+
+  .diacritics--serif-bold {
+    font-weight: 700;
+  }
+
+  .diacritics--sans-bold {
+    font-weight: 600;
+  }
+
+  .theme-copy {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+
+  .theme-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-5);
+    margin-top: var(--space-3);
+  }
+
+  .theme-side {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .cell {
+    padding: var(--space-5);
+    font-size: var(--text-small);
+    font-weight: 600;
+    background: var(--surface);
+    border: var(--hairline) solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .icons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .icons li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+</style>

@@ -1,0 +1,82 @@
+---
+import { uid } from './uid';
+
+/** Kruhová pečeť s rokem založení. Texty přicházejí zvenku, aby šla použít v obou jazycích. */
+interface Props {
+  year: string;
+  /** Slovo nad rokem, např. „Založeno“. */
+  word: string;
+  /** Opis po obvodu. */
+  legend: string;
+  class?: string;
+}
+
+const { year, word, legend, class: className, ...rest } = Astro.props;
+const id = uid('seal');
+---
+
+<svg
+  class:list={['seal', className]}
+  viewBox="0 0 160 160"
+  width="160"
+  height="160"
+  role="img"
+  aria-label={`${word} ${year}. ${legend}`}
+  focusable="false"
+  {...rest}
+>
+  <defs>
+    <path id={id} d="M80 16.5a63.5 63.5 0 1 1-.01 0"></path>
+  </defs>
+  <circle class="seal__ring" cx="80" cy="80" r="77"></circle>
+  <circle class="seal__ring seal__ring--thin" cx="80" cy="80" r="52"></circle>
+  <text class="seal__legend" aria-hidden="true">
+    <textPath href={`#${id}`} textLength="392" lengthAdjust="spacing">{legend}</textPath>
+  </text>
+  <text class="seal__word" x="80" y="64" aria-hidden="true">{word}</text>
+  <text class="seal__year" x="80" y="96" aria-hidden="true">{year}</text>
+  <path class="seal__ring seal__ring--thin" d="M66 109H94"></path>
+</svg>
+
+<style>
+  .seal {
+    color: var(--accent);
+  }
+
+  .seal__ring {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+
+  .seal__ring--thin {
+    stroke: var(--ornament);
+    stroke-width: 1;
+  }
+
+  .seal text {
+    fill: currentColor;
+    font-family: var(--font-sans);
+  }
+
+  .seal__legend {
+    font-size: 9.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .seal__word {
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-anchor: middle;
+    text-transform: uppercase;
+  }
+
+  .seal .seal__year {
+    font-family: var(--font-serif);
+    font-size: 30px;
+    text-anchor: middle;
+    fill: var(--text);
+  }
+</style>

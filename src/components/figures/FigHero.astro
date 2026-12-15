@@ -1,0 +1,103 @@
+---
+/**
+ * Obr. 1: nárys a bokorys židle v pravoúhlém promítání,
+ * s osou, promítacími čarami, kótou výšky, úhlem opěradla a detailem A.
+ */
+import Figure from './Figure.astro';
+import {
+  at,
+  frontParts,
+  groundHatch,
+  HEIGHT,
+  leader,
+  SEAT_TOP,
+  segment,
+  sideParts,
+  type Pt,
+  type View,
+} from './chair';
+
+interface Props {
+  caption?: string;
+  class?: string;
+}
+
+const { caption = 'Obr. 1', class: className, ...rest } = Astro.props;
+
+const W = 600;
+const H = 480;
+const FLOOR = 400;
+const frontView: View = { scale: 3.6, x: 64, y: FLOOR };
+const sideView: View = { scale: 3.6, x: 318, y: FLOOR };
+
+const top = FLOOR - HEIGHT * frontView.scale;
+const seat = FLOOR - SEAT_TOP * frontView.scale;
+const frontRight = at(frontView, [43.5, 0])[0];
+const sideLeft = at(sideView, [2, 0])[0];
+const centre = at(frontView, [21, 0])[0];
+const dimX = 548;
+
+/* Úhel sklonu opěradla: svislice z kolena a vnitřní hrana sloupky. */
+const knee = at(sideView, [14, 44]);
+const radius = 30 * sideView.scale;
+const postLength = Math.hypot(-7, 48);
+const arcStart: Pt = [knee[0], knee[1] - radius];
+const arcEnd: Pt = [knee[0] + (-7 / postLength) * radius, knee[1] - (48 / postLength) * radius];
+
+/* Detail A: spoj přední nohy s lubem. */
+const detail = at(sideView, [45.5, 40.5]);
+const detailRadius = 30;
+const detailEdge: Pt = [
+  detail[0] + detailRadius * Math.cos(Math.PI / 4.5),
+  detail[1] - detailRadius * Math.sin(Math.PI / 4.5),
+];
+const detailLabel: Pt = [530, 204];
+
+const corner = 14;
+const inset = 16;
+const corners = [
+  `M${inset} ${inset + corner}V${inset}H${inset + corner}`,
+  `M${W - inset - corner} ${inset}H${W - inset}V${inset + corner}`,
+  `M${W - inset} ${H - inset - corner}V${H - inset}H${W - inset - corner}`,
+  `M${inset + corner} ${H - inset}H${inset}V${H - inset - corner}`,
+].join('');
+
+const marks: { n: string; from: Pt; label: Pt }[] = [
+  { n: '1', from: at(sideView, [34, 45.5]), label: [460, 198] },
+  { n: '2', from: at(sideView, [5.5, 70]), label: [292, 126] },
+  { n: '3', from: at(sideView, [46, 20]), label: [520, 310] },
+  { n: '4', from: at(sideView, [28, 15.5]), label: [436, 374] },
+  { n: '5', from: at(frontView, [30, 88]), label: [246, 112] },
+  { n: '6', from: at(frontView, [30, 40.5]), label: [252, 288] },
+];
+---
+
+<Figure width={W} height={H} class={className} {...rest}>
+  <path class="fig-aux" d={corners}></path>
+
+  <path class="fig-proj" d={`M${frontRight + 2} ${top}H${dimX + 8}M${frontRight + 2} ${seat}H${sideLeft + 6}`}></path>
+  <path class="fig-axis" d={`M${centre} ${top - 22}V${FLOOR + 22}`}></path>
+  <path class="fig-axis" d={segment(knee, [knee[0], knee[1] - radius - 14])}></path>
+  <path class="fig-aux" d={`M${arcStart.join(' ')}A${radius} ${radius} 0 0 0 ${arcEnd.join(' ')}`}></path>
+
+  <path class="fig-thin" d={`M36 ${FLOOR}H564`}></path>
+  <path
+    class="fig-aux"
+    d={groundHatch(54, frontRight + 10, FLOOR) + groundHatch(sideLeft + 4, at(sideView, [52, 0])[0] + 6, FLOOR)}
+  ></path>
+
+  <path d={frontParts(frontView)}></path>
+  <path d={sideParts(sideView)}></path>
+
+  <path class="fig-aux" d={`M${dimX} ${top}V${FLOOR}M${dimX - 5} ${top + 5}l10 -10M${dimX - 5} ${FLOOR + 5}l10 -10`}></path>
+  <circle class="fig-aux" cx={detail[0]} cy={detail[1]} r={detailRadius}></circle>
+  <path class="fig-aux" d={leader(detailEdge, detailLabel, 11)}></path>
+
+  <path class="fig-thin" d={marks.map(({ from, label }) => leader(from, label)).join('')}></path>
+
+  {marks.map(({ n, label }) => <text class="fig-num" x={label[0]} y={label[1]}>{n}</text>)}
+  <text class="fig-num" x={detailLabel[0]} y={detailLabel[1]}>A</text>
+  <text class="fig-num" x={dimX + 16} y={(top + FLOOR) / 2}>h</text>
+  <text class="fig-num" x={(arcStart[0] + arcEnd[0]) / 2} y={arcStart[1] - 14}>α</text>
+  <text class="fig-caption" x="36" y="452">{caption}</text>
+</Figure>

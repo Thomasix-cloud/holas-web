@@ -1,0 +1,82 @@
+---
+interface Props {
+  /** Počet stejně širokých sloupců na nejširším zobrazení. */
+  cols?: 2 | 3 | 4;
+  /** Dvousloupcové rozdělení v poměru dvanáctin místo stejně širokých sloupců. */
+  split?: '5-7' | '7-5' | '4-8' | '8-4';
+  align?: 'start' | 'center' | 'end' | 'stretch';
+  as?: 'div' | 'ul' | 'ol';
+  class?: string;
+}
+
+const { cols = 2, split, align = 'stretch', as: Tag = 'div', class: className, ...rest } = Astro.props;
+---
+
+<Tag
+  class:list={['grid', className]}
+  data-cols={split ? undefined : cols}
+  data-split={split}
+  data-align={align}
+  role={Tag === 'div' ? undefined : 'list'}
+  {...rest}
+>
+  <slot />
+</Tag>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--grid-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .grid[data-align='start'] {
+    align-items: start;
+  }
+
+  .grid[data-align='center'] {
+    align-items: center;
+  }
+
+  .grid[data-align='end'] {
+    align-items: end;
+  }
+
+  @media (min-width: 37.5rem) {
+    .grid[data-cols='2'],
+    .grid[data-cols='4'] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 56.25rem) {
+    .grid[data-cols='3'] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid[data-split='5-7'] {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    .grid[data-split='7-5'] {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+
+    .grid[data-split='4-8'] {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+
+    .grid[data-split='8-4'] {
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    }
+  }
+
+  @media (min-width: 75rem) {
+    .grid[data-cols='4'] {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

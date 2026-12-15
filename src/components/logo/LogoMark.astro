@@ -1,0 +1,52 @@
+---
+import { logoVariant, type LogoVariant } from '../../config/brand';
+import { AXIS, hairlines, RING, SIZE, stems } from './mark';
+
+interface Props {
+  variant?: LogoVariant;
+  /** Text pro čtečky. Bez něj je znak jen ozdobný. */
+  label?: string;
+  class?: string;
+}
+
+const { variant = logoVariant, label, class: className, ...rest } = Astro.props;
+---
+
+<svg
+  class:list={['logo-mark', className]}
+  viewBox={`0 0 ${SIZE} ${SIZE}`}
+  width={SIZE}
+  height={SIZE}
+  fill="none"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+  {...rest}
+>
+  <path class="logo-mark__axis" d={AXIS}></path>
+  <circle class="logo-mark__line" cx={RING.cx} cy={RING.cy} r={RING.r}></circle>
+  {stems(variant).map((stem) => <rect class="logo-mark__stem" {...stem} />)}
+  <path class="logo-mark__line" d={hairlines(variant)}></path>
+</svg>
+
+<style>
+  .logo-mark {
+    flex: none;
+  }
+
+  .logo-mark__axis {
+    stroke: var(--ornament);
+    stroke-width: 1.25;
+    stroke-dasharray: 7 2 1.5 2;
+  }
+
+  .logo-mark__line {
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+
+  .logo-mark__stem {
+    fill: currentColor;
+  }
+</style>

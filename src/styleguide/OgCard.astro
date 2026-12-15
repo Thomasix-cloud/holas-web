@@ -1,0 +1,55 @@
+---
+/** Předloha grafiky pro sdílení, 1200 × 630 px. Snímek pořizuje `npm run brand`. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Logo from '../components/logo/Logo.astro';
+import FigHero from '../components/figures/FigHero.astro';
+import type { Locale } from '../config/site';
+
+interface Props {
+  lang: Locale;
+  headline: string;
+  descriptor: string;
+  caption: string;
+}
+
+const { lang, headline, descriptor, caption } = Astro.props;
+---
+
+<BaseLayout lang={lang} title="Open Graph" description="Předloha grafiky pro sdílení.">
+  <div class="og" data-theme="navy">
+    <div class="og__copy">
+      <Logo size="md" descriptor={descriptor} />
+      <p class="og__headline text-display">{headline}</p>
+      <p class="text-label og__url">www.holas.cz</p>
+    </div>
+    <FigHero caption={caption} class="og__figure" />
+  </div>
+</BaseLayout>
+
+<style>
+  .og {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 33rem;
+    align-items: center;
+    gap: var(--space-7);
+    width: 1200px;
+    height: 630px;
+    padding: var(--space-8) var(--space-7) var(--space-8) var(--space-9);
+    overflow: hidden;
+  }
+
+  .og__copy {
+    display: grid;
+    align-content: space-between;
+    justify-items: start;
+    height: 100%;
+  }
+
+  .og__headline {
+    font-size: 3.75rem;
+  }
+
+  .og__url {
+    color: var(--accent);
+  }
+</style>

@@ -1,0 +1,5 @@
+# Tajné údaje pro místní běh Workeru (`npm run preview`).
+# Zkopírujte do `.dev.vars` a doplňte hodnoty. Soubor `.dev.vars` se do Gitu neukládá.
+# V produkci se nastavují příkazem `npx wrangler secret put NAZEV`.
+TURNSTILE_SECRET_KEY=
+RESEND_API_KEY=

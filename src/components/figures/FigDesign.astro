@@ -1,0 +1,23 @@
+---
+/** Průmyslový vzor: jen obrys a tvar ve dvou pohledech. Chrání se vzhled, ne konstrukce. */
+import Figure from './Figure.astro';
+import { at, frontOutline, sideOutline, type View } from './chair';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className, ...rest } = Astro.props;
+
+const FLOOR = 164;
+const frontView: View = { scale: 1.5, x: 34, y: FLOOR };
+const sideView: View = { scale: 1.5, x: 130, y: FLOOR };
+---
+
+<Figure width={240} height={200} class={className} {...rest}>
+  <path class="fig-aux" d={`M20 ${FLOOR}H220`}></path>
+  <path class="fig-bold" d={frontOutline(frontView)}></path>
+  <path class="fig-bold" d={sideOutline(sideView)}></path>
+  <text class="fig-num" x={at(frontView, [21, 0])[0]} y={FLOOR + 20}>1.1</text>
+  <text class="fig-num" x={at(sideView, [27, 0])[0]} y={FLOOR + 20}>1.2</text>
+</Figure>

@@ -1,0 +1,62 @@
+---
+/**
+ * Jednotná sada linkových ikon: mřížka 24 px, tah 1,5 px, ostré konce.
+ * Barvu dědí z okolního textu.
+ */
+const paths = {
+  'arrow-right': ['M4 12h16', 'M14 6l6 6-6 6'],
+  'arrow-up-right': ['M7 17 17 7', 'M8 7h9v9'],
+  'chevron-down': ['M6 9l6 6 6-6'],
+  phone: [
+    'M5 4h4l2 5-2.6 1.6a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z',
+  ],
+  mail: ['M3 6h18v12H3z', 'M3 7l9 6 9-6'],
+  pin: [
+    'M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z',
+    'M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  ],
+  clock: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M12 7v5l3.5 2'],
+  menu: ['M3 7h18', 'M3 12h18', 'M3 17h18'],
+  close: ['M5 5l14 14', 'M19 5 5 19'],
+  check: ['M4 12.5l5 5L20 6.5'],
+  info: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M12 11v6', 'M12 7v1.5'],
+  shield: ['M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z', 'M8.5 12l2.5 2.5 4.5-5'],
+} as const;
+
+export type IconName = keyof typeof paths;
+
+interface Props {
+  name: IconName;
+  size?: number;
+  /** Text pro čtečky. Bez něj je ikona jen ozdobná a čtečkám skrytá. */
+  label?: string;
+  class?: string;
+}
+
+const { name, size = 24, label, class: className, ...rest } = Astro.props;
+---
+
+<svg
+  class:list={['icon', className]}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="butt"
+  stroke-linejoin="miter"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+  {...rest}
+>
+  {paths[name].map((d) => <path d={d} />)}
+</svg>
+
+<style>
+  .icon {
+    flex: none;
+  }
+</style>

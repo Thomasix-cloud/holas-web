@@ -1,0 +1,82 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<div class:list={['prose', className]} {...rest}>
+  <slot />
+</div>
+
+<style>
+  .prose {
+    max-width: var(--measure);
+  }
+
+  .prose > :global(* + *) {
+    margin-top: var(--space-5);
+  }
+
+  .prose > :global(h2) {
+    margin-top: var(--space-8);
+  }
+
+  .prose > :global(h3) {
+    margin-top: var(--space-7);
+  }
+
+  .prose > :global(h2:first-child),
+  .prose > :global(h3:first-child) {
+    margin-top: 0;
+  }
+
+  .prose > :global(h2 + *),
+  .prose > :global(h3 + *) {
+    margin-top: var(--space-4);
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .prose :global(li) {
+    position: relative;
+    padding-left: var(--space-6);
+  }
+
+  .prose :global(li + li) {
+    margin-top: var(--space-2);
+  }
+
+  /* Odrážka je krátká linka, stejná jako odkazové čáry v kresbách. */
+  .prose :global(ul > li)::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.82em;
+    width: var(--space-4);
+    border-top: var(--hairline) solid var(--accent);
+  }
+
+  .prose :global(ol) {
+    counter-reset: prose-item;
+  }
+
+  .prose :global(ol > li) {
+    counter-increment: prose-item;
+  }
+
+  .prose :global(ol > li)::before {
+    content: counter(prose-item);
+    position: absolute;
+    left: 0;
+    font-size: var(--text-small);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+  }
+</style>

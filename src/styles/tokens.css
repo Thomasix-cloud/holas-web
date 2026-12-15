@@ -1,0 +1,126 @@
+/*
+ * Designové tokeny. Jediné místo, kde se definují barvy, rozměry a písma.
+ * Komponenty používají významové proměnné (--bg, --text, --accent…), ne paletu.
+ */
+
+:root {
+  /* Paleta */
+  --navy: #142536;
+  --steel: #244458;
+  --gold: #b49a70;
+  /* Odvozený odstín zlaté pro text a ikony na světlém pozadí (kontrast 5,5 na bílé, 4,9 na slonovinové). */
+  --gold-ink: #7a6642;
+  --ivory: #f4f2ed;
+  --white: #fff;
+
+  /* Velikosti písma: plynule mezi šířkou 360 a 1200 px */
+  --text-display: clamp(2.5rem, 1.75rem + 3.333vw, 4.25rem);
+  --text-h1: clamp(2.125rem, 1.643rem + 2.143vw, 3.25rem);
+  --text-h2: clamp(1.75rem, 1.482rem + 1.19vw, 2.375rem);
+  --text-h3: clamp(1.25rem, 1.143rem + 0.476vw, 1.5rem);
+  --text-lead: clamp(1.1875rem, 1.107rem + 0.357vw, 1.375rem);
+  --text-body: clamp(1.0625rem, 1.036rem + 0.119vw, 1.125rem);
+  --text-small: 0.9375rem;
+  --text-label: clamp(0.75rem, 0.723rem + 0.119vw, 0.8125rem);
+
+  --leading-display: 1.1;
+  --leading-heading: 1.2;
+  --leading-body: 1.65;
+
+  /* Rozestupy */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  --section-y: clamp(4rem, 2.286rem + 7.619vw, 8rem);
+  --gutter: clamp(1.25rem, 0.714rem + 2.381vw, 2.5rem);
+  --grid-gap: clamp(1.5rem, 1.286rem + 0.952vw, 2rem);
+
+  /* Šířky */
+  --container: 75rem;
+  --measure: 45rem;
+
+  /* Tvar */
+  --radius: 2px;
+  --radius-lg: 4px;
+  --hairline: 1px;
+  --shadow-header: 0 1px 0 rgb(20 37 54 / 0.08), 0 8px 20px -16px rgb(20 37 54 / 0.35);
+
+  /* Pohyb */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --duration: 160ms;
+
+  /* Ovládací prvky */
+  --control-height: 3rem;
+}
+
+/* Témata sekcí. Každé definuje úplnou sadu významových proměnných. */
+
+:root,
+[data-theme='white'] {
+  --bg: var(--white);
+  --surface: var(--ivory);
+  --text: var(--navy);
+  --text-muted: var(--steel);
+  --accent: var(--gold-ink);
+  --ornament: var(--gold);
+  --line: color-mix(in srgb, var(--navy) 16%, transparent);
+  --line-strong: var(--steel);
+  --focus: var(--navy);
+  --btn-bg: var(--navy);
+  --btn-bg-hover: var(--steel);
+  --btn-text: var(--white);
+}
+
+[data-theme='ivory'] {
+  --bg: var(--ivory);
+  --surface: var(--white);
+  --text: var(--navy);
+  --text-muted: var(--steel);
+  --accent: var(--gold-ink);
+  --ornament: var(--gold);
+  --line: color-mix(in srgb, var(--navy) 16%, transparent);
+  --line-strong: var(--steel);
+  --focus: var(--navy);
+  --btn-bg: var(--navy);
+  --btn-bg-hover: var(--steel);
+  --btn-text: var(--white);
+}
+
+[data-theme='navy'] {
+  --bg: var(--navy);
+  --surface: var(--steel);
+  --text: var(--ivory);
+  --text-muted: color-mix(in srgb, var(--ivory) 80%, var(--navy));
+  --accent: var(--gold);
+  --ornament: var(--gold);
+  --line: color-mix(in srgb, var(--ivory) 22%, transparent);
+  --line-strong: color-mix(in srgb, var(--ivory) 70%, var(--navy));
+  --focus: var(--gold);
+  --btn-bg: var(--gold);
+  --btn-bg-hover: color-mix(in srgb, var(--gold) 85%, var(--white));
+  --btn-text: var(--navy);
+}
+
+/* Zlatá má na ocelově modré kontrast jen 3,8, proto je tu akcentem textu slonovinová. */
+[data-theme='steel'] {
+  --bg: var(--steel);
+  --surface: var(--navy);
+  --text: var(--ivory);
+  --text-muted: color-mix(in srgb, var(--ivory) 80%, var(--steel));
+  --accent: var(--ivory);
+  --ornament: var(--gold);
+  --line: color-mix(in srgb, var(--ivory) 22%, transparent);
+  --line-strong: color-mix(in srgb, var(--ivory) 70%, var(--steel));
+  --focus: var(--ivory);
+  --btn-bg: var(--gold);
+  --btn-bg-hover: color-mix(in srgb, var(--gold) 85%, var(--white));
+  --btn-text: var(--navy);
+}

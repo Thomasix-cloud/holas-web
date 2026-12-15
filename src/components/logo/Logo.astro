@@ -1,0 +1,83 @@
+---
+import { brandName, type LogoVariant } from '../../config/brand';
+import LogoMark from './LogoMark.astro';
+
+interface Props {
+  variant?: LogoVariant;
+  /** Řádek pod názvem, např. „Patentová a známková kancelář“. */
+  descriptor?: string;
+  size?: 'sm' | 'md' | 'lg';
+  href?: string;
+  class?: string;
+}
+
+const { variant, descriptor, size = 'md', href, class: className, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'span';
+---
+
+<Tag class:list={['logo', `logo--${size}`, className]} href={href} {...rest}>
+  <LogoMark variant={variant} />
+  <span class="logo__text">
+    <span class="logo__name">{brandName}</span>
+    {descriptor && <span class="logo__descriptor">{descriptor}</span>}
+  </span>
+</Tag>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--logo-gap);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .logo :global(.logo-mark) {
+    width: var(--logo-mark);
+    height: var(--logo-mark);
+  }
+
+  .logo__text {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .logo__name {
+    font-family: var(--font-serif);
+    font-size: var(--logo-name);
+    line-height: 1.1;
+    letter-spacing: 0.005em;
+    white-space: nowrap;
+  }
+
+  .logo__descriptor {
+    font-size: var(--logo-descriptor);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .logo--sm {
+    --logo-mark: 2.5rem;
+    --logo-gap: var(--space-3);
+    --logo-name: 1.125rem;
+    --logo-descriptor: 0.5625rem;
+  }
+
+  .logo--md {
+    --logo-mark: 3.25rem;
+    --logo-gap: var(--space-4);
+    --logo-name: 1.4375rem;
+    --logo-descriptor: 0.6875rem;
+  }
+
+  .logo--lg {
+    --logo-mark: 5rem;
+    --logo-gap: var(--space-5);
+    --logo-name: 2.25rem;
+    --logo-descriptor: 0.8125rem;
+  }
+</style>

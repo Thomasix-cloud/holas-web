@@ -1,0 +1,55 @@
+---
+/** Patent: detail A, spoj nohy s lubem na čep a kolíky. Chrání se technické řešení. */
+import Figure from './Figure.astro';
+import { hatch, leader, type Pt } from './chair';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className, ...rest } = Astro.props;
+
+const cx = 120;
+const cy = 100;
+const r = 78;
+const leg = { left: 132, right: 168 };
+const apron = { left: 20, top: 74, bottom: 126 };
+const tenon = { x: leg.left, y: 84, width: 26, height: 32 };
+const pins: Pt[] = [
+  [145, 92],
+  [145, 108],
+];
+
+const marks: { n: string; from: Pt; label: Pt }[] = [
+  { n: '1', from: [160, 150], label: [216, 174] },
+  { n: '2', from: [72, 112], label: [22, 152] },
+  { n: '3', from: [154, 98], label: [220, 58] },
+];
+---
+
+<Figure width={240} height={200} class={className} {...rest}>
+  <defs>
+    <clipPath id="fig-patent-lens"><circle cx={cx} cy={cy} r={r}></circle></clipPath>
+    <clipPath id="fig-patent-tenon">
+      <rect x={tenon.x} y={tenon.y} width={tenon.width} height={tenon.height}></rect>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#fig-patent-lens)">
+    <path class="fig-aux" clip-path="url(#fig-patent-tenon)" d={hatch(tenon.x, tenon.y, tenon.width, tenon.height)}></path>
+    <path class="fig-axis" d={`M${(leg.left + leg.right) / 2} 10V190`}></path>
+    <path d={`M${leg.left} 0V${apron.top}M${leg.left} ${apron.bottom}V200M${leg.right} 0V200`}></path>
+    <path d={`M${apron.left} ${apron.top}H${leg.left}M${apron.left} ${apron.bottom}H${leg.left}`}></path>
+    <path class="fig-hidden" d={`M${leg.left} ${apron.top}V${apron.bottom}`}></path>
+    <path
+      class="fig-hidden"
+      d={`M${tenon.x} ${tenon.y}H${tenon.x + tenon.width}V${tenon.y + tenon.height}H${tenon.x}`}
+    ></path>
+    {pins.map(([x, y]) => <circle class="fig-thin" cx={x} cy={y} r="3.5"></circle>)}
+  </g>
+
+  <circle class="fig-aux" cx={cx} cy={cy} r={r}></circle>
+  <path class="fig-thin" d={marks.map(({ from, label }) => leader(from, label)).join('')}></path>
+  {marks.map(({ n, label }) => <text class="fig-num" x={label[0]} y={label[1]}>{n}</text>)}
+  <text class="fig-num" x="34" y="34">A</text>
+</Figure>

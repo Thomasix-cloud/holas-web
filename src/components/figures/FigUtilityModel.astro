@@ -1,0 +1,49 @@
+---
+/** Užitný vzor: konstrukce v rozloženém pohledu. Chrání se uspořádání výrobku, ne způsob výroby. */
+import Figure from './Figure.astro';
+import { at, leader, segment, shape, side, type Pt, type View } from './chair';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className, ...rest } = Astro.props;
+
+const view: View = { scale: 1.6, x: 78, y: 176 };
+const back = { dx: -22 };
+const leg = { dx: 22 };
+const lift = { dy: -18 };
+
+/* Čepy na koncích lubu a trnože, které po sestavení zapadnou do nohou. */
+const tenons: Pt[][] = [
+  [[9.9, 38.5], [13.4, 38.5], [13.9, 42.5], [10.4, 42.5]],
+  [[43.2, 38.5], [46.7, 38.5], [46.6, 42.5], [43.1, 42.5]],
+  [[7.7, 14.6], [10.7, 14.6], [10.9, 16.4], [7.9, 16.4]],
+  [[44, 14.6], [47, 14.6], [46.9, 16.4], [43.9, 16.4]],
+];
+
+const axes = [40.5, 15.5]
+  .map((y) => segment(at(view, [2, y], { dx: back.dx - 4 }), at(view, [50, y], { dx: leg.dx + 4 })))
+  .concat([22, 44].map((x) => segment(at(view, [x, 44]), at(view, [x, 44], lift))))
+  .join('');
+
+const marks: { n: string; from: Pt; label: Pt }[] = [
+  { n: '1', from: at(view, [50, 45.5], lift), label: [200, 62] },
+  { n: '2', from: at(view, [30, 37]), label: [120, 140] },
+  { n: '3', from: at(view, [46.5, 8], leg), label: [212, 150] },
+];
+---
+
+<Figure width={240} height={200} class={className} {...rest}>
+  <path class="fig-axis" d={axes}></path>
+  <path class="fig-thin" d="M24 176H216"></path>
+
+  <path d={shape(view, side.back, back)}></path>
+  <path d={shape(view, side.frontLeg, leg)}></path>
+  <path d={shape(view, side.seat, lift)}></path>
+  <path d={shape(view, side.apron) + shape(view, side.stretcher)}></path>
+  <path class="fig-thin" d={tenons.map((tenon) => shape(view, tenon)).join('')}></path>
+
+  <path class="fig-thin" d={marks.map(({ from, label }) => leader(from, label)).join('')}></path>
+  {marks.map(({ n, label }) => <text class="fig-num" x={label[0]} y={label[1]}>{n}</text>)}
+</Figure>

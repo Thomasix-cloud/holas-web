@@ -1,0 +1,37 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import { isRelease, type Locale } from '../config/site';
+
+interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+}
+
+const { lang, title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!isRelease && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#142536" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <Font cssVariable="--font-serif" preload />
+    <Font cssVariable="--font-sans" preload />
+    <slot name="head" />
+  </head>
+  <body data-theme="white">
+    <main id="obsah">
+      <slot />
+    </main>
+  </body>
+</html>
