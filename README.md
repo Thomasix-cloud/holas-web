@@ -2,7 +2,7 @@
 
 Web patentové a známkové kanceláře na [www.holas.cz](https://www.holas.cz). Statický web v [Astro](https://astro.build) nasazovaný na Cloudflare Workers.
 
-Stav: hotový je základ projektu, designový systém, grafika a kostra stránky (hlavička, navigace, patička, obsahové komponenty). Stránky s obsahem, formulář a nasazení teprve přijdou.
+Stav: hotová je česká verze webu v náhledu. Angličtina, kontaktní formulář, SEO a spuštění na holas.cz teprve přijdou.
 
 ## Požadavky
 
@@ -98,9 +98,11 @@ Web používá vlastní podmnožiny písem Inter a Libre Baskerville se znaky pr
 
 Web běží jako Cloudflare Worker se statickými soubory. Statické stránky se obsluhují bez spuštění Workeru; ten běží jen pro cesty pod `/api/`.
 
-Místní nasazení:
+Náhled k připomínkám běží na https://holas-web.holas-partner.workers.dev (účet Cloudflare `holas-partner`). Má zákaz indexace a pruh „pracovní verze“.
 
-1. `npx wrangler login`
+Nasazení nové verze z vlastního počítače:
+
+1. `npx wrangler login` (jen poprvé)
 2. `npm run deploy`
 
 Tajné údaje se do repozitáře neukládají. Pro místní běh zkopírujte `.dev.vars.example` do `.dev.vars` a doplňte hodnoty. V produkci se nastavují příkazem `npx wrangler secret put NAZEV`.
